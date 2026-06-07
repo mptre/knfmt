@@ -297,16 +297,15 @@ cpp_include_exec(struct cpp_include *ci, struct lexer *lx)
 		add_to_include_group(ci, include);
 	}
 
-	struct include *last = NULL;
+	int ncomments = 0;
 	while (MAP_ITERATE(ci->groups, &it)) {
 		struct include_group *group = it.val;
-		struct include **p;
 		int doline;
 
-		p = VECTOR_LAST(group->includes);
+		struct include **p = VECTOR_LAST(group->includes);
 		if (p == NULL)
 			continue;
-		last = *p;
+		struct include *last = *p;
 		doline = !ci->merge && (ci->regroup || token_has_verbatim_line(last->tk, 2));
 
 		VECTOR_SORT(group->includes, include_cmp);
@@ -314,6 +313,9 @@ cpp_include_exec(struct cpp_include *ci, struct lexer *lx)
 		nincludes = VECTOR_LENGTH(group->includes);
 		for (i = 0; i < nincludes; i++) {
 			struct include *include = group->includes[i];
+
+			if (has_trailing_comment(include->tk))
+				ncomments++;
 
 			token_trim_verbatim_line(include->tk);
 			token_list_remove(ci->prefixes, include->tk);
@@ -329,7 +331,7 @@ cpp_include_exec(struct cpp_include *ci, struct lexer *lx)
 		if (doline)
 			after = add_line(ci, lx, after);
 	}
-	if (ci->merge && (last == NULL || !has_trailing_comment(last->tk)))
+	if (ci->merge && ncomments == 0)
 		add_line(ci, lx, after);
 }
 
