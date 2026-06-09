@@ -233,7 +233,14 @@ intel_uarch(const struct enumerations *e, struct KS_x86_capabilites *caps)
 	for (uint32_t i = 0; i < countof(lut); i++) {
 		if (f.f == lut[i].fms.f && f.m == lut[i].fms.m && f.s == lut[i].fms.s) {
 			caps->uarch = lut[i].uarch;
-			break;
+			return;
+		}
+	}
+	/* Fallback to relaxed comparsion, skip stepping. */
+	for (uint32_t i = 0; i < countof(lut); i++) {
+		if (f.f == lut[i].fms.f && f.m == lut[i].fms.m) {
+			caps->uarch = lut[i].uarch;
+			return;
 		}
 	}
 }
