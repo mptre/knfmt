@@ -26,6 +26,7 @@
 #include "libks/arena.h"
 #include "libks/bit.h"
 #include "libks/buffer.h"
+#include "libks/compiler.h"
 #include "libks/section.h"
 #include "libks/vector.h"
 
@@ -42,8 +43,7 @@ KS_str_init(void)
 	struct KS_str_match_init_once *once = NULL;
 
 	while (SECTION_ITERATE(once, KS_str_ranges)) {
-		/* Suppress cppcheck nullPointer false positive. */
-		assert(once != NULL);
+		FP(once, cppcheck, nullPointer);
 		if (KS_str_match_init(once->ranges, once->match) == -1)
 			__builtin_trap();
 	}

@@ -17,7 +17,8 @@
 #ifndef LIBKS_MAP_H
 #define LIBKS_MAP_H
 
-#include <stddef.h>     /* size_t */
+#include <stddef.h> /* size_t */
+#include "libks/compiler.h"
 
 #define MAP_KEY_PTR		0x00000001u
 #define MAP_KEY_STR		0x00000002u
@@ -109,9 +110,7 @@ struct map_iterator {
 		    _k,							\
 		    *((__typeof__((m)->k) *)_k));			\
 	}								\
-	/* Suppress cppcheck unreadVariable false positives. */		\
-	(void)(iterator)->key;						\
-	(void)(iterator)->val;						\
+	FP(&(iterator)->key, cppcheck, unreadVariable);			\
 	(iterator)->val != NULL ? 1 : 0;				\
 })
 void	*map_iterate(void *, struct map_iterator *);
