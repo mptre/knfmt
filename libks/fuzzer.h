@@ -17,7 +17,6 @@
 #ifndef LIBKS_FUZZER_H
 #define LIBKS_FUZZER_H
 
-#include <assert.h>
 #include <stdint.h>
 #include "libks/buffer.h"
 #include "libks/compiler.h"
