@@ -19,6 +19,10 @@
 
 #include <stdint.h>
 
+#if !defined(KS_PRIVATE)
+#  define KS_PRIVATE
+#endif
+
 #define CPUID_01_C_SSE3_0_MASK		(1u << 9)
 #define CPUID_01_C_SSE4_1_MASK		(1u << 19)
 #define CPUID_01_C_SSE4_2_MASK		(1u << 20)
@@ -42,6 +46,8 @@
 #define XCR0_OPMASK_MASK		(1u << 5)
 #define XCR0_ZMM_HI256_MASK		(1u << 6)
 #define XCR0_HI16_ZMM_MASK		(1u << 7)
+
+struct cpuid;
 
 enum KS_x86_uarch {
 	KS_X86_UNKNOWN,
@@ -123,6 +129,11 @@ struct KS_x86_capabilites {
 	} avx512;
 };
 
-const struct KS_x86_capabilites *KS_x86_capabilites(void);
+struct KS_x86_capabilites_implementation {
+	void (*cpuid)(uint32_t, uint32_t, struct cpuid *);
+	uint64_t (*xgetbv)(uint32_t);
+};
+
+KS_PRIVATE const struct KS_x86_capabilites *KS_x86_capabilites(void);
 
 #endif /* !LIBKS_CAPABILITIES_H */

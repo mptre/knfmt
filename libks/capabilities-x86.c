@@ -43,16 +43,8 @@ struct enumerations {
 	uint64_t xcr0;
 };
 
-extern int KS_x86_capabilites_impl(struct KS_x86_capabilites *);
-
-static void cpuid(uint32_t, uint32_t, struct cpuid *);
-static uint64_t xgetbv(uint32_t);
-
-extern void (*KS_cpuid)(uint32_t, uint32_t, struct cpuid *);
-void (*KS_cpuid)(uint32_t, uint32_t, struct cpuid *) = cpuid;
-
-extern uint64_t (*KS_xgetbv)(uint32_t);
-uint64_t (*KS_xgetbv)(uint32_t) = xgetbv;
+KS_PRIVATE int KS_x86_capabilites_core(struct KS_x86_capabilites *,
+    const struct KS_x86_capabilites_implementation *);
 
 static void
 cpuid(uint32_t leaf, uint32_t subleaf, struct cpuid *out)
@@ -77,7 +69,8 @@ xgetbv(uint32_t regno)
 }
 
 static int
-is_x86(uint32_t *max_leaf, uint32_t *extended_max_leaf, enum vendor *vendor)
+is_x86(const struct KS_x86_capabilites_implementation *impl, uint32_t *max_leaf,
+    uint32_t *extended_max_leaf, enum vendor *vendor)
 {
 	union {
 		uint8_t u8[12];
@@ -85,7 +78,7 @@ is_x86(uint32_t *max_leaf, uint32_t *extended_max_leaf, enum vendor *vendor)
 	} ident;
 	struct cpuid leaf;
 
-	KS_cpuid(0, 0, &leaf);
+	impl->cpuid(0, 0, &leaf);
 	ident.u32[0] = leaf.b;
 	ident.u32[1] = leaf.d;
 	ident.u32[2] = leaf.c;
@@ -97,7 +90,7 @@ is_x86(uint32_t *max_leaf, uint32_t *extended_max_leaf, enum vendor *vendor)
 		return 0;
 	*max_leaf = leaf.a;
 
-	KS_cpuid(0x80000000, 0, &leaf);
+	impl->cpuid(0x80000000, 0, &leaf);
 	*extended_max_leaf = leaf.a;
 
 	return 1;
@@ -345,23 +338,24 @@ lzcnt(const struct enumerations *e, struct KS_x86_capabilites *caps)
 		caps->lzcnt = 1;
 }
 
-int
-KS_x86_capabilites_impl(struct KS_x86_capabilites *caps)
+KS_PRIVATE int
+KS_x86_capabilites_core(struct KS_x86_capabilites *caps,
+    const struct KS_x86_capabilites_implementation *impl)
 {
 	uint32_t extended_max_leaf, max_leaf;
 	enum vendor vendor;
-	if (!is_x86(&max_leaf, &extended_max_leaf, &vendor))
+	if (!is_x86(impl, &max_leaf, &extended_max_leaf, &vendor))
 		return 0;
 
 	struct enumerations e = {0};
 	if (max_leaf >= 1)
-		KS_cpuid(1, 0, &e.cpuid_01);
+		impl->cpuid(1, 0, &e.cpuid_01);
 	if (max_leaf >= 7)
-		KS_cpuid(7, 0, &e.cpuid_07);
+		impl->cpuid(7, 0, &e.cpuid_07);
 	if (extended_max_leaf >= 0x80000001)
-		KS_cpuid(0x80000001, 0, &e.cpuid_80000001);
+		impl->cpuid(0x80000001, 0, &e.cpuid_80000001);
 	if (e.cpuid_01.c & CPUID_01_C_OSXSAVE_MASK)
-		e.xcr0 = KS_xgetbv(0);
+		e.xcr0 = impl->xgetbv(0);
 
 	if (vendor == Vendor_Intel)
 		intel_uarch(&e, caps);
@@ -376,7 +370,7 @@ KS_x86_capabilites_impl(struct KS_x86_capabilites *caps)
 	return 1;
 }
 
-const struct KS_x86_capabilites *
+KS_PRIVATE const struct KS_x86_capabilites *
 KS_x86_capabilites(void)
 {
 	static struct KS_x86_capabilites storage = {0};
@@ -386,7 +380,8 @@ KS_x86_capabilites(void)
 		return caps;
 	first = 0;
 
-	if (!KS_x86_capabilites_impl(&storage))
+	const struct KS_x86_capabilites_implementation impl = {.cpuid = cpuid, .xgetbv = xgetbv};
+	if (!KS_x86_capabilites_core(&storage, &impl))
 		return NULL;
 	caps = &storage;
 	return caps;
