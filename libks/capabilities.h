@@ -135,5 +135,7 @@ struct KS_x86_capabilites_implementation {
 };
 
 KS_PRIVATE const struct KS_x86_capabilites *KS_x86_capabilites(void);
+KS_PRIVATE int KS_x86_capabilites_core(struct KS_x86_capabilites *,
+    const struct KS_x86_capabilites_implementation *);
 
 #endif /* !LIBKS_CAPABILITIES_H */

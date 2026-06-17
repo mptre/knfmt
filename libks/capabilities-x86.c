@@ -43,9 +43,6 @@ struct enumerations {
 	uint64_t xcr0;
 };
 
-KS_PRIVATE int KS_x86_capabilites_core(struct KS_x86_capabilites *,
-    const struct KS_x86_capabilites_implementation *);
-
 static void
 cpuid(uint32_t leaf, uint32_t subleaf, struct cpuid *out)
 {
