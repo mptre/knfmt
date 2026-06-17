@@ -335,7 +335,7 @@ lzcnt(const struct enumerations *e, struct KS_x86_capabilites *caps)
 		caps->lzcnt = 1;
 }
 
-KS_PRIVATE int
+int
 KS_x86_capabilites_core(struct KS_x86_capabilites *caps,
     const struct KS_x86_capabilites_implementation *impl)
 {
@@ -367,7 +367,7 @@ KS_x86_capabilites_core(struct KS_x86_capabilites *caps,
 	return 1;
 }
 
-KS_PRIVATE const struct KS_x86_capabilites *
+const struct KS_x86_capabilites *
 KS_x86_capabilites(void)
 {
 	static struct KS_x86_capabilites storage = {0};
