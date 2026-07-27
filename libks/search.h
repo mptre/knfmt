@@ -36,8 +36,6 @@
 			} else if (_c > 0) {				\
 				if (KS_size_sub_overflow(_m, 1, &_r))	\
 					break;				\
-			} else {					\
-				break;					\
 			}						\
 		}							\
 	}								\

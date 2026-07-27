@@ -64,9 +64,9 @@ KS_expect_scope_leave(const void *arg)
 		uint64_t u64;						\
 	} _e, _a;							\
 	__builtin_choose_expr((__typeof__(_exp))-1 > 0,			\
-	    _e.i64 = (int64_t)_exp, _e.u64 = (uint64_t)_exp);		\
+	    _e.u64 = (uint64_t)_exp, _e.i64 = (int64_t)_exp);		\
 	__builtin_choose_expr((__typeof__(_act))-1 > 0,			\
-	    _a.i64 = (int64_t)_act, _a.u64 = (uint64_t)_act);		\
+	    _a.u64 = (uint64_t)_act, _a.i64 = (int64_t)_act);		\
 	if (memcmp(&_a.u64, &_e.u64, sizeof(uint64_t)) != 0) {		\
 		fprintf(stderr, "%s:%d:\n"				\
 		    "expected: %"PRId64" (0x%"PRIx64")\n"		\

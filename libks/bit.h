@@ -19,7 +19,7 @@
 
 #include <stdint.h>
 
-#define KS_clamp(x, nbits) ((uint64_t)(x) & (((1U << (nbits)) - 1)))
+#define KS_clamp(x, nbits) ((uint64_t)(x) & (((1ULL << (nbits)) - 1)))
 
 int KS_bit_init(void);
 

@@ -34,7 +34,7 @@
 #    define HAVE_ASAN 1	/* clang */
 #  endif
 #elif defined(__SANITIZE_ADDRESS__)
-#  define HAVE_ASAN 1	/ * gcc */
+#  define HAVE_ASAN 1	/* gcc */
 #endif
 #if defined(HAVE_ASAN)
 #  include <sanitizer/asan_interface.h>
@@ -440,10 +440,10 @@ arena_scope_leave(struct arena_scope *s)
 	struct arena *a = s->arena;
 	struct arena_frame *last_frame = s->frame;
 	struct arena_cleanup *ac;
-	int idx = a->refs;
 
-	if (idx < MAX_SOURCE_LOCATIONS)
-		a->scope_locations[idx] = (struct source_location){0};
+	int source_idx = a->refs - 1;
+	if (source_idx < MAX_SOURCE_LOCATIONS)
+		a->scope_locations[source_idx] = (struct source_location){0};
 
 	for (ac = s->cleanup; ac != NULL; ac = ac->next)
 		ac->fun(ac->ptr);

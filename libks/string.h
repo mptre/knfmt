@@ -35,7 +35,7 @@ struct arena_scope;
 	}
 
 struct KS_str_match {
-	char u8[16 + 1 /* NUL */];
+	uint8_t u8[16 + 1 /* NUL */];
 
 	char _padding[47];
 
