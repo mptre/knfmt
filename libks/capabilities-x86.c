@@ -66,7 +66,7 @@ xgetbv(uint32_t regno)
 }
 
 static int
-is_x86(const struct KS_x86_capabilites_implementation *impl, uint32_t *max_leaf,
+is_x86(const struct KS_x86_capabilities_implementation *impl, uint32_t *max_leaf,
     uint32_t *extended_max_leaf, enum vendor *vendor)
 {
 	union {
@@ -108,7 +108,7 @@ fms(const struct enumerations *e, struct fms *fms)
 }
 
 static void
-intel_uarch(const struct enumerations *e, struct KS_x86_capabilites *caps)
+intel_uarch(const struct enumerations *e, struct KS_x86_capabilities *caps)
 {
 	/* Based on intel-family.h from the Linux kernel. */
 	static const struct {
@@ -236,7 +236,7 @@ intel_uarch(const struct enumerations *e, struct KS_x86_capabilites *caps)
 }
 
 static void
-amd_uarch(const struct enumerations *e, struct KS_x86_capabilites *caps)
+amd_uarch(const struct enumerations *e, struct KS_x86_capabilities *caps)
 {
 	static const struct {
 		enum KS_x86_uarch uarch;
@@ -260,7 +260,7 @@ amd_uarch(const struct enumerations *e, struct KS_x86_capabilites *caps)
 }
 
 static void
-mode(struct KS_x86_capabilites *caps)
+mode(struct KS_x86_capabilities *caps)
 {
 	/* In 32-bit mode, the opcodes will be interpreted as dec eax; nop.
 	 * In 64-bit mode, the opcodes will be interpreted as rex.w nop.
@@ -273,7 +273,7 @@ mode(struct KS_x86_capabilites *caps)
 }
 
 static void
-avx(const struct enumerations *e, struct KS_x86_capabilites *caps)
+avx(const struct enumerations *e, struct KS_x86_capabilities *caps)
 {
 	if ((e->xcr0 & XCR0_XMM_MASK) == 0 || (e->xcr0 & XCR0_YMM_MASK) == 0)
 		return;
@@ -298,7 +298,7 @@ avx(const struct enumerations *e, struct KS_x86_capabilites *caps)
 }
 
 static void
-sse(const struct enumerations *e, struct KS_x86_capabilites *caps)
+sse(const struct enumerations *e, struct KS_x86_capabilities *caps)
 {
 	if (e->cpuid_01.d & CPUID_01_D_SSE1_0_MASK)
 		caps->sse = 0x10;
@@ -313,7 +313,7 @@ sse(const struct enumerations *e, struct KS_x86_capabilites *caps)
 }
 
 static void
-bmi(const struct enumerations *e, struct KS_x86_capabilites *caps)
+bmi(const struct enumerations *e, struct KS_x86_capabilities *caps)
 {
 	if (e->cpuid_07.b & CPUID_07_B_BMI1_MASK)
 		caps->bmi = 1;
@@ -322,22 +322,22 @@ bmi(const struct enumerations *e, struct KS_x86_capabilites *caps)
 }
 
 static void
-fsgsbase(const struct enumerations *e, struct KS_x86_capabilites *caps)
+fsgsbase(const struct enumerations *e, struct KS_x86_capabilities *caps)
 {
 	if (e->cpuid_07.b & CPUID_07_B_FSGSBASE_MASK)
 		caps->fsgsbase = 1;
 }
 
 static void
-lzcnt(const struct enumerations *e, struct KS_x86_capabilites *caps)
+lzcnt(const struct enumerations *e, struct KS_x86_capabilities *caps)
 {
 	if (e->cpuid_80000001.c & CPUID_0x80000001_C_LZCNT_MASK)
 		caps->lzcnt = 1;
 }
 
 int
-KS_x86_capabilites_core(struct KS_x86_capabilites *caps,
-    const struct KS_x86_capabilites_implementation *impl)
+KS_x86_capabilities_core(struct KS_x86_capabilities *caps,
+    const struct KS_x86_capabilities_implementation *impl)
 {
 	uint32_t extended_max_leaf, max_leaf;
 	enum vendor vendor;
@@ -367,18 +367,18 @@ KS_x86_capabilites_core(struct KS_x86_capabilites *caps,
 	return 1;
 }
 
-const struct KS_x86_capabilites *
-KS_x86_capabilites(void)
+const struct KS_x86_capabilities *
+KS_x86_capabilities(void)
 {
-	static struct KS_x86_capabilites storage = {0};
-	static struct KS_x86_capabilites *caps = NULL;
+	static struct KS_x86_capabilities storage = {0};
+	static struct KS_x86_capabilities *caps = NULL;
 	static int first = 1;
 	if (!first)
 		return caps;
 	first = 0;
 
-	const struct KS_x86_capabilites_implementation impl = {.cpuid = cpuid, .xgetbv = xgetbv};
-	if (!KS_x86_capabilites_core(&storage, &impl))
+	const struct KS_x86_capabilities_implementation impl = {.cpuid = cpuid, .xgetbv = xgetbv};
+	if (!KS_x86_capabilities_core(&storage, &impl))
 		return NULL;
 	caps = &storage;
 	return caps;
@@ -389,8 +389,8 @@ KS_x86_capabilites(void)
 #include <stddef.h>	/* NULL */
 #include "libks/compiler.h"
 
-const struct KS_x86_capabilites *
-KS_x86_capabilites(void)
+const struct KS_x86_capabilities *
+KS_x86_capabilities(void)
 {
 	return NULL;
 }

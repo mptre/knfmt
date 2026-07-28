@@ -45,7 +45,7 @@ size_t (*KS_str_match_until)(const char *, size_t, const struct KS_str_match *) 
 static void
 KS_init(void)
 {
-	const struct KS_x86_capabilites *caps = KS_x86_capabilites();
+	const struct KS_x86_capabilities *caps = KS_x86_capabilities();
 	if (caps == NULL)
 		return;
 

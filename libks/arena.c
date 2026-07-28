@@ -442,7 +442,7 @@ arena_scope_leave(struct arena_scope *s)
 	struct arena_cleanup *ac;
 
 	int source_idx = a->refs - 1;
-	if (source_idx < MAX_SOURCE_LOCATIONS)
+	if (source_idx >= 0 && source_idx < MAX_SOURCE_LOCATIONS)
 		a->scope_locations[source_idx] = (struct source_location){0};
 
 	for (ac = s->cleanup; ac != NULL; ac = ac->next)

@@ -111,7 +111,7 @@ enum KS_x86_uarch {
 	KS_X86_AMD_JAGUAR,
 };
 
-struct KS_x86_capabilites {
+struct KS_x86_capabilities {
 	enum KS_x86_uarch uarch;
 	uint32_t mode;
 	uint32_t avx;
@@ -125,13 +125,13 @@ struct KS_x86_capabilites {
 	} avx512;
 };
 
-struct KS_x86_capabilites_implementation {
+struct KS_x86_capabilities_implementation {
 	void (*cpuid)(uint32_t, uint32_t, struct cpuid *);
 	uint64_t (*xgetbv)(uint32_t);
 };
 
-const struct KS_x86_capabilites *KS_x86_capabilites(void);
-int KS_x86_capabilites_core(struct KS_x86_capabilites *,
-    const struct KS_x86_capabilites_implementation *);
+const struct KS_x86_capabilities *KS_x86_capabilities(void);
+int KS_x86_capabilities_core(struct KS_x86_capabilities *,
+    const struct KS_x86_capabilities_implementation *);
 
 #endif /* !LIBKS_CAPABILITIES_H */

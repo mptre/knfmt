@@ -72,7 +72,7 @@ size_t
 KS_str_match_default(const char *str, size_t len,
     const struct KS_str_match *match)
 {
-	const uint8_t *ranges = match->u8;
+	const char *ranges = match->u8;
 	size_t i;
 
 	for (i = 0; i < len; i++) {
@@ -80,8 +80,7 @@ KS_str_match_default(const char *str, size_t len,
 		int found = 0;
 
 		for (j = 0; ranges[j] != '\0'; j += 2) {
-			uint8_t c = (uint8_t)str[i];
-			if (c >= ranges[j] && c <= ranges[j + 1]) {
+			if (str[i] >= ranges[j] && str[i] <= ranges[j + 1]) {
 				found = 1;
 				break;
 			}
@@ -103,15 +102,14 @@ size_t
 KS_str_match_until_default(const char *str, size_t len,
     const struct KS_str_match *match)
 {
-	const uint8_t *ranges = match->u8;
+	const char *ranges = match->u8;
 	size_t i;
 
 	for (i = 0; i < len; i++) {
 		size_t j;
 
 		for (j = 0; ranges[j] != '\0'; j += 2) {
-			uint8_t c = (uint8_t)str[i];
-			if (c >= ranges[j] && c <= ranges[j + 1])
+			if (str[i] >= ranges[j] && str[i] <= ranges[j + 1])
 				return i;
 		}
 	}
