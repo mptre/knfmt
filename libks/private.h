@@ -17,8 +17,15 @@
 #ifndef LIBKS_PRIVATE_H
 #define LIBKS_PRIVATE_H
 
-#if !defined(KS_PRIVATE)
+#define KS_PASTE_(a, b)	a ## b
+#define KS_PASTE(a, b)	KS_PASTE_(a, b)
+
+/* Used to annotate functions becoming static during library amalgamation. */
+#if defined(KS_PRIVATE)
+#  define KS_EXTERN(...) extern int KS_PASTE(unused, __LINE__)
+#else
 #  define KS_PRIVATE
+#  define KS_EXTERN(...) extern __VA_ARGS__
 #endif
 
 #endif /* !LIBKS_PRIVATE_H */

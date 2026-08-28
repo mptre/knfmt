@@ -18,10 +18,11 @@
 #define LIBKS_BIT_H
 
 #include <stdint.h>
+#include "libks/private.h"
 
 #define KS_clamp(x, nbits) ((uint64_t)(x) & (((1ULL << (nbits)) - 1)))
 
-int KS_bit_init(void);
+KS_PRIVATE int KS_bit_init(void);
 
 static inline uint8_t
 KS_u8_clamp(uint64_t x)
@@ -41,7 +42,7 @@ KS_u32_clamp(uint64_t x)
 	return (uint32_t)x;
 }
 
-uint64_t KS_extract_and_deposit_default(uint64_t, uint64_t, uint64_t);
-extern uint64_t (*KS_extract_and_deposit)(uint64_t, uint64_t, uint64_t);
+KS_PRIVATE uint64_t KS_extract_and_deposit_default(uint64_t, uint64_t, uint64_t);
+KS_EXTERN(uint64_t (*KS_extract_and_deposit)(uint64_t, uint64_t, uint64_t));
 
 #endif /* !LIBKS_BIT_H */

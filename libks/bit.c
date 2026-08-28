@@ -19,12 +19,28 @@
 #include <stdint.h>
 #include "libks/capabilities.h"
 
-extern uint64_t KS_extract_and_deposit_native(uint64_t, uint64_t, uint64_t);
+KS_EXTERN(uint64_t KS_extract_and_deposit_native(uint64_t, uint64_t, uint64_t));
 
-uint64_t (*KS_extract_and_deposit)(uint64_t, uint64_t, uint64_t) =
+KS_PRIVATE uint64_t (*KS_extract_and_deposit)(uint64_t, uint64_t, uint64_t) =
     KS_extract_and_deposit_default;
 
-uint64_t
+#if defined(__x86_64__)
+KS_PRIVATE uint64_t
+KS_extract_and_deposit_native(uint64_t val, uint64_t extract_mask, uint64_t deposit_mask)
+{
+	uint64_t deposited_bits;
+
+	__asm__(
+	    "pext %[extract_mask], %[val], %[deposited_bits]\n"
+	    "pdep %[deposit_mask], %[deposited_bits], %[deposited_bits]"
+	    : [deposited_bits] "=&r" (deposited_bits)
+	    : [val] "r" (val), [extract_mask] "r" (extract_mask), [deposit_mask] "r" (deposit_mask));
+
+	return deposited_bits;
+}
+#endif
+
+KS_PRIVATE uint64_t
 KS_extract_and_deposit_default(uint64_t val, uint64_t extract_mask,
     uint64_t deposit_mask)
 {
@@ -45,7 +61,7 @@ KS_extract_and_deposit_default(uint64_t val, uint64_t extract_mask,
 	return deposited_bits;
 }
 
-int
+KS_PRIVATE int
 KS_bit_init(void)
 {
 #if defined(__x86_64__)

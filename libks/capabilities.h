@@ -18,6 +18,7 @@
 #define LIBKS_CAPABILITIES_H
 
 #include <stdint.h>
+#include "libks/private.h"
 
 #define CPUID_01_C_SSE3_0_MASK		(1u << 9)
 #define CPUID_01_C_SSE4_1_MASK		(1u << 19)
@@ -130,8 +131,8 @@ struct KS_x86_capabilities_implementation {
 	uint64_t (*xgetbv)(uint32_t);
 };
 
-const struct KS_x86_capabilities *KS_x86_capabilities(void);
-int KS_x86_capabilities_core(struct KS_x86_capabilities *,
+KS_PRIVATE const struct KS_x86_capabilities *KS_x86_capabilities(void);
+KS_PRIVATE int KS_x86_capabilities_core(struct KS_x86_capabilities *,
     const struct KS_x86_capabilities_implementation *);
 
 #endif /* !LIBKS_CAPABILITIES_H */

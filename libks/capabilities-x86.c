@@ -21,6 +21,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "libks/compiler.h"
+#include "libks/private.h"
 
 enum vendor {
 	Vendor_Intel,
@@ -335,7 +336,7 @@ lzcnt(const struct enumerations *e, struct KS_x86_capabilities *caps)
 		caps->lzcnt = 1;
 }
 
-int
+KS_PRIVATE int
 KS_x86_capabilities_core(struct KS_x86_capabilities *caps,
     const struct KS_x86_capabilities_implementation *impl)
 {
@@ -367,7 +368,7 @@ KS_x86_capabilities_core(struct KS_x86_capabilities *caps,
 	return 1;
 }
 
-const struct KS_x86_capabilities *
+KS_PRIVATE const struct KS_x86_capabilities *
 KS_x86_capabilities(void)
 {
 	static struct KS_x86_capabilities storage = {0};
