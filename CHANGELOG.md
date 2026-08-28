@@ -1,3 +1,15 @@
+# 5.3.2 - YYYY-MM-DD
+
+## Bug fixes
+
+- Improve handling of trailing comments with IncludeBlocks Merge strategy.
+  (299a01446304)
+  (Anton Lindqvist)
+
+- Allow equal when recovering from types in expressions.
+  (df6f4c782419)
+  (Anton Lindqvist)
+
 # 5.3.1 - 2026-06-06
 
 ## Bug fixes
