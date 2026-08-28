@@ -98,7 +98,10 @@ expr_recover(const struct expr_exec_arg *ea, void *arg)
 		      (nx->tk_type == TOKEN_RPAREN ||
 		       nx->tk_type == TOKEN_COMMA ||
 		       nx->tk_type == TOKEN_EQUAL ||
-		       nx->tk_type == LEXER_EOF)))) {
+		       nx->tk_type == LEXER_EOF ||
+		       /* Detect function pointers. */
+		       (type.end->tk_type == TOKEN_IDENT &&
+			nx->tk_type == TOKEN_LPAREN))))) {
 			dc = doc_root(pr->pr_arena_scope.doc);
 			if (parser_type(pr, dc, &type, NULL) & GOOD)
 				return dc;
