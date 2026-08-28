@@ -562,6 +562,7 @@ TESTS+=	valid-428.c
 TESTS+=	valid-429.c
 TESTS+=	valid-430.c
 TESTS+=	valid-431.c
+TESTS+=	valid-432.c
 
 TESTS+=	simple-001.c
 TESTS+=	simple-002.c

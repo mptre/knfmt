@@ -97,6 +97,7 @@ expr_recover(const struct expr_exec_arg *ea, void *arg)
 		     ((nx = token_next(type.end)) != NULL &&
 		      (nx->tk_type == TOKEN_RPAREN ||
 		       nx->tk_type == TOKEN_COMMA ||
+		       nx->tk_type == TOKEN_EQUAL ||
 		       nx->tk_type == LEXER_EOF)))) {
 			dc = doc_root(pr->pr_arena_scope.doc);
 			if (parser_type(pr, dc, &type, NULL) & GOOD)
