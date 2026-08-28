@@ -10,6 +10,10 @@
   (df6f4c782419)
   (Anton Lindqvist)
 
+- Allow function pointers when recovering from types in expressions.
+  (e01eaaa080b5)
+  (Anton Lindqvist)
+
 # 5.3.1 - 2026-06-06
 
 ## Bug fixes
