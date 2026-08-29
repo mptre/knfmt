@@ -20,9 +20,9 @@
 #define KS_PASTE_(a, b)	a ## b
 #define KS_PASTE(a, b)	KS_PASTE_(a, b)
 
-/* Used to annotate functions becoming static during library amalgamation. */
+/* Used to annotate functions and variables becoming static during library amalgamation. */
 #if defined(KS_PRIVATE)
-#  define KS_EXTERN(...) extern int KS_PASTE(unused, __LINE__)
+#  define KS_EXTERN(...) extern int KS_PASTE(KS_unused, __LINE__)
 #else
 #  define KS_PRIVATE
 #  define KS_EXTERN(...) extern __VA_ARGS__
