@@ -77,21 +77,27 @@ KS_expect_scope_leave(const void *arg)
 	}								\
 })
 
-#define KS_expect_str(exp, act) \
-	KS_expect_str_n((exp), (act), strlen((act)))
+#define KS_expect_str(exp, act) __extension__ ({			\
+	__typeof__(act) _str = (act);					\
+	KS_expect_str_core((exp), _str, strlen(_str));			\
+})
 
 #define KS_expect_str_n(exp, act, act_len) __extension__ ({		\
+	__typeof__(act) _str = (act);					\
+	KS_expect_str_core(exp, _str, act_len);				\
+})
+
+#define KS_expect_str_core(exp, act, act_len) __extension__ ({		\
 	__typeof__(exp) _exp = (exp);					\
-	__typeof__(act) _act = (act);					\
 	size_t _exp_len = strlen(_exp);					\
 	size_t _act_len = (act_len);					\
 	if (_exp_len != _act_len ||					\
-	    strncmp(_exp, _act, _act_len) != 0) {			\
+	    strncmp(_exp, (act), _act_len) != 0) {			\
 		fprintf(stderr, "%s:%d:\n"				\
 		    "expected: \"%.*s\"\n"				\
 		    "  actual: \"%.*s\"\n",				\
 		    KS_expect_func(), KS_expect_line(),			\
-		    (int)_exp_len, _exp, (int)_act_len, _act);		\
+		    (int)_exp_len, _exp, (int)_act_len, (act));		\
 		exit(1);						\
 	}								\
 })
