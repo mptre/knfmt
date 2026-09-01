@@ -20,4 +20,13 @@
 #define KS_PASTE_(a, b)	a ## b
 #define KS_PASTE(a, b)	KS_PASTE_(a, b)
 
+/* Pasting an empty optional argument yields a comma, causing the arguments given to
+   KS_OPTIONAL_PICK_ to be shifted. */
+#define KS_OPTIONAL_EMPTY_		,
+#define KS_OPTIONAL_PICK_(a, b, ...)	b
+#define KS_OPTIONAL_(empty, optional, fallback)				\
+	KS_OPTIONAL_PICK_(empty fallback, optional, 0)
+#define KS_OPTIONAL(optional, fallback)					\
+	KS_OPTIONAL_(KS_OPTIONAL_EMPTY_ ## optional, optional, fallback)
+
 #endif /* !LIBKS_PREPROCESSOR_H */
