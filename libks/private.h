@@ -17,8 +17,7 @@
 #ifndef LIBKS_PRIVATE_H
 #define LIBKS_PRIVATE_H
 
-#define KS_PASTE_(a, b)	a ## b
-#define KS_PASTE(a, b)	KS_PASTE_(a, b)
+#include "libks/preprocessor.h"
 
 /* Used to annotate functions and variables becoming static during library amalgamation. */
 #if defined(KS_PRIVATE)
