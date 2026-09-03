@@ -931,6 +931,17 @@ must_keep_parens(const struct expr *ex)
 	return must_keep_parens(ex->ex_lhs) || must_keep_parens(ex->ex_rhs);
 }
 
+/*
+ * Parenthesis around an assignment must be kept, otherwise compilers tend to complain about an
+ * assignment being used as a truth value.
+ */
+static int
+is_assignment(const struct expr *ex)
+{
+	return ex != NULL && ex->ex_type == EXPR_BINARY &&
+	    (ex->ex_tk->tk_flags & TOKEN_FLAG_ASSIGN);
+}
+
 static int
 is_gnu_stmt_expr(const struct token *lparen)
 {
@@ -961,6 +972,7 @@ expr_doc_parens(struct expr *ex, struct expr_state *es, struct doc *dc)
 	if (token_is_moveable(lparen) && token_is_moveable(rparen) &&
 	    !is_gnu_stmt_expr(lparen) &&
 	    !is_preceded_with_comment(lparen) &&
+	    !is_assignment(ex->ex_lhs) &&
 	    (es->es_depth == 1 || !must_keep_parens(ex)) &&
 	    simple_enter(es->es_ea.si, SIMPLE_EXPR_PARENS, 0, &simple)) {
 		struct token *pv = token_prev(rparen);
