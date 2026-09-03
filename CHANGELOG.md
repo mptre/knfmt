@@ -14,6 +14,11 @@
   (4fb77bce42b3)
   (Anton Lindqvist)
 
+- In simple mode, preserve parenthesis around assignments as dictated by the
+  `-Wparentheses` option support by some compilers.
+  (ed4418ca1e71)
+  (Anton Lindqvist)
+
 # 5.3.1 - 2026-06-06
 
 ## Bug fixes
