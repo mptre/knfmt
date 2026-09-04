@@ -235,13 +235,6 @@ is_main_include(const char *include_path, const char *path,
 	return 0;
 }
 
-static int
-has_trailing_comment(const struct token *tk)
-{
-	const struct token *nx = token_next(tk);
-	return nx && nx->tk_type == TOKEN_COMMENT && (nx->tk_lno - tk->tk_lno) == 1;
-}
-
 static void
 cpp_include_exec(struct cpp_include *ci, struct lexer *lx)
 {
@@ -297,7 +290,9 @@ cpp_include_exec(struct cpp_include *ci, struct lexer *lx)
 		add_to_include_group(ci, include);
 	}
 
-	int ncomments = 0;
+	const struct include *last_include = VECTOR_LAST(ci->includes);
+	int last_include_has_line = ci->merge && token_has_verbatim_line(last_include->tk, 2);
+
 	while (MAP_ITERATE(ci->groups, &it)) {
 		struct include_group *group = it.val;
 		int doline;
@@ -314,9 +309,6 @@ cpp_include_exec(struct cpp_include *ci, struct lexer *lx)
 		for (i = 0; i < nincludes; i++) {
 			struct include *include = group->includes[i];
 
-			if (has_trailing_comment(include->tk))
-				ncomments++;
-
 			token_trim_verbatim_line(include->tk);
 			token_list_remove(ci->prefixes, include->tk);
 			token_ref(include->tk);
@@ -331,7 +323,8 @@ cpp_include_exec(struct cpp_include *ci, struct lexer *lx)
 		if (doline)
 			after = add_line(ci, lx, after);
 	}
-	if (ci->merge && ncomments == 0)
+
+	if (last_include_has_line)
 		add_line(ci, lx, after);
 }
 

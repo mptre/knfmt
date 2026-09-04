@@ -780,6 +780,7 @@ TESTS+=	style-ContinuationIndentWidth-001.c
 TESTS+=	style-IncludeBlocks-001.c
 TESTS+=	style-IncludeBlocks-002.c
 TESTS+=	style-IncludeBlocks-003.c
+TESTS+=	style-IncludeBlocks-004.c
 TESTS+=	style-IncludeCategories-001.c
 TESTS+=	style-IncludeCategories-002.c
 TESTS+=	style-IncludeCategories-003.c
