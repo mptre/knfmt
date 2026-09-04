@@ -19,6 +19,10 @@
   (ed4418ca1e71)
   (Anton Lindqvist)
 
+- Improve handling of trailing new lines with IncludeBlocks Merge strategy.
+  (c0e620dc831b)
+  (Anton Lindqvist)
+
 # 5.3.1 - 2026-06-06
 
 ## Bug fixes
