@@ -2,8 +2,6 @@
 
 #include "config.h"
 
-#include <string.h>
-
 #include "doc.h"
 #include "lexer.h"
 #include "parser-attributes.h"
