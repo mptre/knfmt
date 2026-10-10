@@ -87,7 +87,7 @@ void	vector_sort(void *, int (*)(const void *, const void *));
 })
 
 #define VECTOR_FIND(vc, candidate, ...) __extension__ ({		\
-	__typeof__(&(vc)[0]) candidate;					\
+	__typeof__(*(vc)) *candidate;					\
 	__typeof__(__VA_ARGS__) _match = 0;				\
 	for (size_t _i = 0; _i < VECTOR_LENGTH(vc); _i++) {		\
 		candidate = &(vc)[_i];					\
