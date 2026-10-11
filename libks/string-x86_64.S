@@ -1,4 +1,4 @@
-#if defined(__x86_64__)
+#if defined(__x86_64__) && (defined(__clang__) || (defined(__GNUC__) && __GNUC__ > 4))
 
 /*
  * Copyright (c) 2024 Anton Lindqvist <anton@basename.se>

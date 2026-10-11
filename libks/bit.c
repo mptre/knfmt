@@ -18,6 +18,7 @@
 #include <stddef.h>	/* NULL */
 #include <stdint.h>
 #include "libks/capabilities.h"
+#include "libks/compiler.h"
 #include "libks/private.h"
 
 KS_EXTERN(uint64_t KS_extract_and_deposit_native(uint64_t, uint64_t, uint64_t));
@@ -25,7 +26,7 @@ KS_EXTERN(uint64_t KS_extract_and_deposit_native(uint64_t, uint64_t, uint64_t));
 KS_PRIVATE uint64_t (*KS_extract_and_deposit)(uint64_t, uint64_t, uint64_t) =
     KS_extract_and_deposit_default;
 
-#if defined(__x86_64__)
+#if defined(__x86_64__) && defined(KS_HAVE_SANE_ASSEMBLER)
 KS_PRIVATE uint64_t
 KS_extract_and_deposit_native(uint64_t val, uint64_t extract_mask, uint64_t deposit_mask)
 {
@@ -65,7 +66,7 @@ KS_extract_and_deposit_default(uint64_t val, uint64_t extract_mask,
 KS_PRIVATE int
 KS_bit_init(void)
 {
-#if defined(__x86_64__)
+#if defined(__x86_64__) && defined(KS_HAVE_SANE_ASSEMBLER)
 	const struct KS_x86_capabilities *caps = KS_x86_capabilities();
 	if (caps == NULL)
 		return 0;

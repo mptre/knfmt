@@ -14,7 +14,9 @@
  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  */
 
-#if defined(__x86_64__)
+#include "libks/compiler.h"
+
+#if defined(__x86_64__) && defined(KS_HAVE_SANE_ASSEMBLER)
 
 #include <stdint.h>
 #include <string.h>

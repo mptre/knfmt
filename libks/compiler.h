@@ -44,7 +44,13 @@
 #  define FALLTHROUGH	do {} while (0) /* FALLTHROUGH */
 #endif
 
-#ifndef NDEBUG
+#if defined(__clang__) || (defined(__GNUC__) && __GNUC__ > 4)
+#  define UNREACHABLE __builtin_unreachable()
+#else
+#  define UNREACHABLE /* UNREACHABLE */
+#endif
+
+#if !defined(NDEBUG)
 #  define FP(invariant, ...) do {				\
 	/* Suppress GCC warnings about always true statements	\
 	   when suppressing unused warnings by taking the	\
@@ -52,7 +58,7 @@
 	_Pragma("GCC diagnostic push")				\
 	_Pragma("GCC diagnostic ignored \"-Waddress\"")		\
 	 if (!(invariant))					\
-		__builtin_unreachable();			\
+		UNREACHABLE;					\
 	_Pragma("GCC diagnostic pop")				\
 } while (0)
 #else
@@ -83,6 +89,14 @@
 	no_sanitize("signed-integer-overflow")
 #endif
 
+#if __has_attribute(alloc_size)
+#  define ALLOC_SIZE(...) alloc_size(__VA_ARGS__)
+#endif
+
+#if __has_attribute(returns_nonnull)
+#  define RETURNS_NONNULL returns_nonnull
+#endif
+
 #if !defined(NO_SANITIZE_ALIGNMENT)
 #  define NO_SANITIZE_ALIGNMENT
 #endif
@@ -94,6 +108,17 @@
 #endif
 #if !defined(NO_SANITIZE_UNSIGNED_INTEGER_OVERFLOW)
 #  define NO_SANITIZE_UNSIGNED_INTEGER_OVERFLOW
+#endif
+#if !defined(ALLOC_SIZE)
+#  define ALLOC_SIZE(...)
+#endif
+#if !defined(RETURNS_NONNULL)
+#  define RETURNS_NONNULL
+#endif
+
+/* Note, internal predicate intentionally not documented. */
+#if defined(__clang__) || (defined(__GNUC__) && __GNUC__ > 4)
+#  define KS_HAVE_SANE_ASSEMBLER
 #endif
 
 #endif /* !LIBKS_COMPILER_H */
