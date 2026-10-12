@@ -341,6 +341,7 @@ CPPCHECKFLAGS+=	--error-exitcode=1
 CPPCHECKFLAGS+=	--library=bsd
 CPPCHECKFLAGS+=	--max-configs=1
 CPPCHECKFLAGS+=	--suppress-xml=cppcheck-suppressions.xml
+CPPCHECKFLAGS+=	-D__clang__
 CPPCHECKFLAGS+=	-D__has_builtin
 CPPCHECKFLAGS+=	-UNDEBUG
 CPPCHECKFLAGS+=	${CPPFLAGS}
