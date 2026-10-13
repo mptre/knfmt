@@ -21,7 +21,7 @@
 #  define __has_attribute(x) 0
 #endif
 
-#define UNUSED(x)	_##x __attribute__((unused))
+#define UNUSED(x) _##x __attribute__((unused))
 
 #ifndef NDEBUG
 #define NDEBUG_UNUSED(x) x
@@ -47,7 +47,7 @@
 #if defined(__clang__) || (defined(__GNUC__) && __GNUC__ > 4)
 #  define UNREACHABLE __builtin_unreachable()
 #else
-#  define UNREACHABLE /* UNREACHABLE */
+#  define UNREACHABLE __builtin_trap()
 #endif
 
 #if !defined(NDEBUG)
