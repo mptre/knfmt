@@ -150,7 +150,7 @@ CFLAGS="$(unset CFLAGS DEBUG; make_variable CFLAGS || :) ${CFLAGS:-} ${DEBUG}"
 CFLAGS="${CFLAGS} -MD -MP"
 CXX=$(make_variable CXX || fatal "CXX: not defined")
 CXXFLAGS="$(unset CXXFLAGS DEBUG; make_variable CXXFLAGS || :) ${CXXFLAGS:-} ${DEBUG}"
-CXXFLAGS="${CXXFLAGS} -MD -MP -std=c++20"
+CXXFLAGS="${CXXFLAGS} -MD -MP"
 CPPFLAGS="$(make_variable CPPFLAGS || :)"
 AFLAGS="$(make_variable AFLAGS || :) -MD -MP"
 ASFLAGS="$(make_variable ASFLAGS || :) -MD -MP"
