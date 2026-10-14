@@ -35,6 +35,10 @@
   (798befab99bd)
   (Anton Lindqvist)
 
+- Correct indentation of statement expressions spanning multiple lines.
+  (1c374ccf4ef4)
+  (Anton Lindqvist)
+
 # 5.3.0 - 2026-05-07
 
 ## News
