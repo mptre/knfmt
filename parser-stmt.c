@@ -196,7 +196,7 @@ parser_stmt_block(struct parser *pr, struct parser_stmt_block_arg *arg)
 		indent = dc;
 	else
 		indent = doc_indent(style(pr->pr_st, IndentWidth), dc);
-	if ((arg->flags & PARSER_STMT_BLOCK_EXPR_GNU) == 0)
+	if ((arg->flags & PARSER_STMT_BLOCK_ONELINE) == 0)
 		line = doc_alloc(DOC_HARDLINE, indent);
 	else
 		line = doc_literal(" ", indent);
@@ -217,7 +217,7 @@ parser_stmt_block(struct parser *pr, struct parser_stmt_block_arg *arg)
 	if (nstmt == 0 && (error & BRCH) == 0)
 		doc_remove(line, indent);
 
-	if ((arg->flags & PARSER_STMT_BLOCK_EXPR_GNU) == 0)
+	if ((arg->flags & PARSER_STMT_BLOCK_ONELINE) == 0)
 		doc_alloc(DOC_HARDLINE, arg->tail);
 	else
 		doc_literal(" ", arg->tail);

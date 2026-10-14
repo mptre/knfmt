@@ -130,7 +130,7 @@ expr_recover(const struct expr_exec_arg *ea, void *arg)
 			dc = doc_root(pr->pr_arena_scope.doc);
 			parser_reset(pr);
 			lexer_seek(lx, lbrace);
-			if (parser_stmt_expr_gnu(pr, dc) & GOOD)
+			if (parser_stmt_expr_gnu(pr, dc, ea->indent) & GOOD)
 				return dc;
 		}
 	} else if (lexer_if(lx, TOKEN_COMMA, &tk)) {

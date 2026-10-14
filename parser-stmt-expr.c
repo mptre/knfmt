@@ -2,6 +2,7 @@
 
 #include "config.h"
 
+#include "doc.h"
 #include "lexer.h"
 #include "parser-expr.h"
 #include "parser-priv.h"
@@ -63,11 +64,24 @@ parser_stmt_expr(struct parser *pr, struct doc *dc)
 }
 
 int
-parser_stmt_expr_gnu(struct parser *pr, struct doc *dc)
+parser_stmt_expr_gnu(struct parser *pr, struct doc *dc, unsigned int indent)
 {
+	struct token *lbrace, *pv;
+	unsigned int flags = PARSER_STMT_BLOCK_EXPR_GNU;
+
+	/*
+	 * A statement expression is kept on a single line unless the left brace is followed by a
+	 * new line, the statement expression is then indented relative to the enclosing statement.
+	 */
+	if (lexer_peek_if(pr->pr_lx, TOKEN_LBRACE, &lbrace) && token_has_line(lbrace, 1) &&
+	    (pv = token_prev(lbrace)) && pv->tk_type == TOKEN_LPAREN)
+		dc = doc_dedent(indent, doc_max_lines(2, dc));
+	else
+		flags |= PARSER_STMT_BLOCK_ONELINE;
+
 	return parser_stmt_block(pr, &(struct parser_stmt_block_arg){
 	    .head	= dc,
 	    .tail	= dc,
-	    .flags	= PARSER_STMT_BLOCK_EXPR_GNU,
+	    .flags	= flags,
 	});
 }
