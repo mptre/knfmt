@@ -840,13 +840,13 @@ TESTS+=	style-enoent.sh
 .SUFFIXES: .c .c-phony .h .h-phony .sh .sh-phony
 
 .c.c-phony:
-	sh ${.CURDIR}/knfmt.sh $< ${T}
+	${Q}sh ${.CURDIR}/knfmt.sh $< ${T}
 
 .h.h-phony:
-	sh ${.CURDIR}/knfmt.sh $< ${T}
+	${Q}sh ${.CURDIR}/knfmt.sh $< ${T}
 
 .sh.sh-phony:
-	sh ${.CURDIR}/$<
+	${Q}sh ${.CURDIR}/$<
 
 all: ${TESTS:.c=.c-phony}
 all: ${TESTS:.h=.h-phony}

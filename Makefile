@@ -466,17 +466,17 @@ SHELLCHECKFLAGS+=	-o require-variable-braces
 all: ${PROG_knfmt}
 
 ${PROG_knfmt}: ${OBJS_knfmt}
-	${CC} ${DEBUG} ${NO_SANITIZE_FUZZER} -o ${PROG_knfmt} ${OBJS_knfmt} ${LDFLAGS}
+	${Q}${CC} ${DEBUG} ${NO_SANITIZE_FUZZER} -o ${PROG_knfmt} ${OBJS_knfmt} ${LDFLAGS}
 
 ${PROG_test}: ${OBJS_test}
-	${CC} ${DEBUG} ${NO_SANITIZE_FUZZER} -o ${PROG_test} ${OBJS_test} ${LDFLAGS}
+	${Q}${CC} ${DEBUG} ${NO_SANITIZE_FUZZER} -o ${PROG_test} ${OBJS_test} ${LDFLAGS}
 
 ${PROG_benchmark}: ${OBJS_benchmark}
-	${CXX} ${DEBUG} -o ${PROG_benchmark} ${OBJS_benchmark} \
+	${Q}${CXX} ${DEBUG} -o ${PROG_benchmark} ${OBJS_benchmark} \
 		${LDFLAGS} ${LDFLAGS_benchmark}
 
 clean:
-	rm -f ${DEPS_knfmt} ${OBJS_knfmt} ${PROG_knfmt} \
+	${Q}rm -f ${DEPS_knfmt} ${OBJS_knfmt} ${PROG_knfmt} \
 		${DEPS_test} ${OBJS_test} ${PROG_test} \
 		${DEPS_fuzz-dict} ${OBJS_fuzz-dict} ${PROG_fuzz-dict} \
 		${DEPS_fuzz-style} ${OBJS_fuzz-style} ${PROG_fuzz-style} ${DICT_fuzz-style} \
@@ -484,7 +484,7 @@ clean:
 .PHONY: clean
 
 cleandir: clean
-	cd ${.CURDIR} && rm -f config.h config.log config.mk
+	${Q}cd ${.CURDIR} && rm -f config.h config.log config.mk
 .PHONY: cleandir
 
 dist:
@@ -494,19 +494,19 @@ dist:
 .PHONY: dist
 
 format: ${PROG_knfmt}
-	cd ${.CURDIR} && ${.OBJDIR}/${PROG_knfmt} -is ${KNFMT}
+	${Q}cd ${.CURDIR} && ${.OBJDIR}/${PROG_knfmt} -is ${KNFMT}
 .PHONY: format
 
 fuzz: ${PROG_fuzz-style}
 
 ${PROG_fuzz-dict}: ${OBJS_fuzz-dict}
-	${CC} ${DEBUG} ${NO_SANITIZE_FUZZER} -o ${PROG_fuzz-dict} ${OBJS_fuzz-dict} ${LDFLAGS}
+	${Q}${CC} ${DEBUG} ${NO_SANITIZE_FUZZER} -o ${PROG_fuzz-dict} ${OBJS_fuzz-dict} ${LDFLAGS}
 
 ${DICT_fuzz-style}: ${PROG_fuzz-dict}
-	./${PROG_fuzz-dict} style >$@
+	${Q}./${PROG_fuzz-dict} style >$@
 
 ${PROG_fuzz-style}: ${OBJS_fuzz-style} ${DICT_fuzz-style}
-	${CC} ${DEBUG} -o ${PROG_fuzz-style} ${OBJS_fuzz-style} ${LDFLAGS}
+	${Q}${CC} ${DEBUG} -o ${PROG_fuzz-style} ${OBJS_fuzz-style} ${LDFLAGS}
 
 install: all
 	@mkdir -p ${DESTDIR}${BINDIR}
@@ -516,34 +516,34 @@ install: all
 .PHONY: install
 
 lint: ${PROG_knfmt}
-	cd ${.CURDIR} && ${.OBJDIR}/${PROG_knfmt} -ds ${KNFMT}
-	cd ${.CURDIR} && mandoc -Tlint -Wstyle knfmt.1
+	${Q}cd ${.CURDIR} && ${.OBJDIR}/${PROG_knfmt} -ds ${KNFMT}
+	${Q}cd ${.CURDIR} && mandoc -Tlint -Wstyle knfmt.1
 .PHONY: lint
 
 lint-clang-tidy:
-	cd ${.CURDIR} && clang-tidy --quiet ${CLANGTIDY} -- ${CPPFLAGS}
+	${Q}cd ${.CURDIR} && clang-tidy --quiet ${CLANGTIDY} -- ${CPPFLAGS}
 .PHONY: lint-clang-tidy
 
 lint-cppcheck:
-	cd ${.CURDIR} && cppcheck ${CPPCHECKFLAGS} ${CPPCHECK}
+	${Q}cd ${.CURDIR} && cppcheck ${CPPCHECKFLAGS} ${CPPCHECK}
 .PHONY: lint-cppcheck
 
 lint-include-what-you-use:
-	cd ${.CURDIR} && iwyu-filter ${IWYUFLAGS} -- ${IWYU}
+	${Q}cd ${.CURDIR} && iwyu-filter ${IWYUFLAGS} -- ${IWYU}
 .PHONY: lint-include-what-you-use
 
 lint-shellcheck:
-	cd ${.CURDIR} && shellcheck ${SHELLCHECKFLAGS} ${SHLINT}
+	${Q}cd ${.CURDIR} && shellcheck ${SHELLCHECKFLAGS} ${SHLINT}
 .PHONY: lint-shellcheck
 
 test: ${PROG_knfmt} test-${PROG_test}
-	${MAKE} -C ${.CURDIR}/tests \
+	${Q}${MAKE} -C ${.CURDIR}/tests \
 		"KNFMT=${.OBJDIR}/${PROG_knfmt}" \
 		"VALGRINDRC=${.CURDIR}/.valgrindrc"
 .PHONY: test
 
 test-${PROG_test}: ${PROG_test}
-	${EXEC} ./${PROG_test}
+	${Q}${EXEC} ./${PROG_test}
 
 -include ${DEPS_knfmt}
 -include ${DEPS_test}
