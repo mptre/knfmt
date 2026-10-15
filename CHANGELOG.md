@@ -39,6 +39,10 @@
   (1c374ccf4ef4)
   (Anton Lindqvist)
 
+- Abort ruler alignment if the column length cannot be sensed.
+  (9efeca251b8b)
+  (Anton Lindqvist)
+
 # 5.3.0 - 2026-05-07
 
 ## News
