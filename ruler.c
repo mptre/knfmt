@@ -165,8 +165,11 @@ ruler_exec(struct ruler *rl)
 		struct ruler_length len;
 		struct ruler_column *rc = &rl->rl_columns[i];
 
-		if (ruler_column_length(rl, rc, &len))
-			continue;
+		if (!ruler_column_length(rl, rc, &len)) {
+			/* Could not determine column length. Hence the column length of any
+			   subsequent column(s) cannot be determined either. */
+			break;
+		}
 
 		for (j = 0; j < VECTOR_LENGTH(rc->rc_datums); j++) {
 			struct ruler_datum *rd = &rc->rc_datums[j];
@@ -391,7 +394,7 @@ ruler_column_length(const struct ruler *rl, struct ruler_column *rc,
 			if (rc->rc_ntabs > 0 &&
 			    rc->rc_ntabs >= VECTOR_LENGTH(rc->rc_datums) / 4)
 				goto tabs;
-			return 1;
+			return 0;
 		}
 		tabalign = rc->rc_ntabs > 0;
 	} else if (rl->rl_flags & RULER_ALIGN_TABS) {
@@ -404,7 +407,7 @@ tabs:
 
 	len->max = maxlen;
 	len->tabalign = tabalign;
-	return 0;
+	return 1;
 }
 
 static unsigned int
