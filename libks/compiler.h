@@ -50,16 +50,25 @@
 #  define UNREACHABLE __builtin_trap()
 #endif
 
+/* _Pragma() was standardized in C99. Support for _Pragma() inside functions appeared in GCC 4.6. */
+#if (defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L) && 				\
+    (defined(__clang__) ||									\
+     (defined(__GNUC__) && (__GNUC__ > 4 || (__GNUC__ == 4 && __GNUC_MINOR__ >= 6))))
+#  define PRAGMA(x) _Pragma(x)
+#else
+#  define PRAGMA(x)
+#endif
+
 #if !defined(NDEBUG)
 #  define FP(invariant, ...) do {				\
 	/* Suppress GCC warnings about always true statements	\
 	   when suppressing unused warnings by taking the	\
 	   address of a local variable. */			\
-	_Pragma("GCC diagnostic push")				\
-	_Pragma("GCC diagnostic ignored \"-Waddress\"")		\
+	PRAGMA("GCC diagnostic push")				\
+	PRAGMA("GCC diagnostic ignored \"-Waddress\"")		\
 	 if (!(invariant))					\
 		UNREACHABLE;					\
-	_Pragma("GCC diagnostic pop")				\
+	PRAGMA("GCC diagnostic pop")				\
 } while (0)
 #else
 #  define FP(invariant, ...) ((void)0)
