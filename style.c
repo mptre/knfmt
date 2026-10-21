@@ -1331,6 +1331,8 @@ parse_IncludeGuards(struct style *st, struct lexer *lx,
 		guard->ncomponents = 1;
 		st->regex = &guard->regex;
 		error |= style_parse_yaml_documents(st, lx, 1);
+		if (guard->regex.pattern == NULL)
+			error |= FAIL;
 		st->regex = NULL;
 	}
 	st->scope = scope;
