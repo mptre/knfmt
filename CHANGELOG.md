@@ -23,6 +23,10 @@
   (c0e620dc831b)
   (Anton Lindqvist)
 
+- Honor comments before function arguments.
+  (fac9a4d3cfc2)
+  (Anton Lindqvist)
+
 # 5.3.1 - 2026-06-06
 
 ## Bug fixes
