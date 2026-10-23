@@ -1,9 +1,6 @@
 #include "parser-func.h"
-
 #include "config.h"
-
 #include "libks/arena.h"
-
 #include "doc.h"
 #include "lexer.h"
 #include "parser-attributes.h"

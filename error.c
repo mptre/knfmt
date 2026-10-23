@@ -1,9 +1,6 @@
 #include "error.h"
-
 #include "config.h"
-
 #include <stdio.h>
-
 #include "libks/arena-buffer.h"
 #include "libks/arena.h"
 #include "libks/buffer.h"

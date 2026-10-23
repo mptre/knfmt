@@ -1,7 +1,5 @@
 #include "parser-attributes.h"
-
 #include "config.h"
-
 #include "doc.h"
 #include "expr.h"
 #include "lexer.h"

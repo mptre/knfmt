@@ -1,17 +1,13 @@
 #include "expr.h"
-
 #include "config.h"
-
 #include <assert.h>
 #include <err.h>
 #include <string.h>
-
 #include "libks/arena-buffer.h"
 #include "libks/arena.h"
 #include "libks/compiler.h"
 #include "libks/consistency.h"
 #include "libks/vector.h"
-
 #include "doc.h"
 #include "lexer.h"
 #include "ruler.h"

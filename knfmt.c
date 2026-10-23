@@ -1,17 +1,14 @@
 #include "config.h"
-
 #include <err.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
-
 #include "libks/arena-buffer.h"
 #include "libks/arena.h"
 #include "libks/buffer.h"
 #include "libks/exec.h"
 #include "libks/fs.h"
 #include "libks/vector.h"
-
 #include "arenas.h"
 #include "clang.h"
 #include "diff.h"

@@ -1,13 +1,9 @@
 #include "simple-decl-forward.h"
-
 #include "config.h"
-
 #include <err.h>
-
 #include "libks/arena.h"
 #include "libks/compiler.h"
 #include "libks/vector.h"
-
 #include "lexer.h"
 #include "options.h"
 #include "token.h"

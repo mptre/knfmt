@@ -1,10 +1,7 @@
 #include "simple.h"
-
 #include "config.h"
-
 #include "libks/arena.h"
 #include "libks/compiler.h"
-
 #include "options.h"
 
 enum simple_state {

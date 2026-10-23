@@ -1,15 +1,11 @@
 #include "cpp-format.h"
-
 #include "config.h"
-
 #include <ctype.h>
 #include <string.h>
-
 #include "libks/arena-buffer.h"
 #include "libks/arena.h"
 #include "libks/buffer.h"
 #include "libks/compiler.h"
-
 #include "arenas.h"
 #include "doc.h"
 #include "lexer.h"

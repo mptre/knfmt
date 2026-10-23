@@ -1,14 +1,10 @@
 #include "comment.h"
-
 #include "config.h"
-
 #include <ctype.h>
 #include <string.h>
-
 #include "libks/arena-buffer.h"
 #include "libks/arena.h"
 #include "libks/buffer.h"
-
 #include "style.h"
 #include "token.h"
 #include "util.h"

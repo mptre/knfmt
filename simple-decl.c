@@ -1,16 +1,12 @@
 #include "simple-decl.h"
-
 #include "config.h"
-
 #include <assert.h>
 #include <err.h>
 #include <string.h>
-
 #include "libks/arena-buffer.h"
 #include "libks/arena.h"
 #include "libks/buffer.h"
 #include "libks/vector.h"
-
 #include "clang.h"
 #include "lexer.h"
 #include "token.h"

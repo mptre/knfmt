@@ -1,15 +1,11 @@
 #include "file.h"
-
 #include "config.h"
-
 #include <err.h>
 #include <fcntl.h>
 #include <unistd.h>
-
 #include "libks/arena.h"
 #include "libks/buffer.h"
 #include "libks/vector.h"
-
 #include "diff.h"
 
 struct file *

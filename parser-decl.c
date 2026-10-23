@@ -1,9 +1,6 @@
 #include "parser-decl.h"
-
 #include "config.h"
-
 #include "libks/arena.h"
-
 #include "doc.h"
 #include "expr.h"
 #include "lexer.h"

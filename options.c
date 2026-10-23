@@ -1,7 +1,5 @@
 #include "options.h"
-
 #include "config.h"
-
 #include <err.h>
 #include <limits.h>
 #include <string.h>

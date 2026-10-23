@@ -1,12 +1,9 @@
 #include "clang.h"
-
 #include "config.h"
-
 #include <assert.h>
 #include <ctype.h>
 #include <err.h>
 #include <string.h>
-
 #include "libks/arena-buffer.h"
 #include "libks/arena.h"
 #include "libks/buffer.h"
@@ -15,7 +12,6 @@
 #include "libks/map.h"
 #include "libks/string.h"
 #include "libks/vector.h"
-
 #include "arenas.h"
 #include "comment.h"
 #include "cpp-format.h"

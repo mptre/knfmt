@@ -1,12 +1,9 @@
 #include "parser.h"
-
 #include "config.h"
-
 #include "libks/arena-buffer.h"
 #include "libks/arena.h"
 #include "libks/compiler.h"
 #include "libks/list.h"
-
 #include "clang.h"
 #include "doc.h"
 #include "lexer.h"

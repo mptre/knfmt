@@ -1,9 +1,6 @@
 #include "parser-expr.h"
-
 #include "config.h"
-
 #include "libks/compiler.h"
-
 #include "doc.h"
 #include "expr.h"
 #include "lexer.h"

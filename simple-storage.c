@@ -2,9 +2,7 @@
  * type declaration. */
 
 #include "simple-storage.h"
-
 #include "config.h"
-
 #include "lexer.h"
 #include "token.h"
 

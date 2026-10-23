@@ -1,9 +1,6 @@
 #include "style.h"
-
 #include "config.h"
-
 #include <sys/wait.h>
-
 #include <assert.h>
 #include <ctype.h>
 #include <err.h>
@@ -13,7 +10,6 @@
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
-
 #include "libks/arena-buffer.h"
 #include "libks/arena.h"
 #include "libks/arithmetic.h"
@@ -21,7 +17,6 @@
 #include "libks/compiler.h"
 #include "libks/string.h"
 #include "libks/vector.h"
-
 #include "lexer.h"
 #include "options.h"
 #include "path.h"

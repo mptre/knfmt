@@ -1,17 +1,13 @@
 #include "token.h"
-
 #include "config.h"
-
 #include <assert.h>
 #include <string.h>
-
 #include "libks/arena-buffer.h"
 #include "libks/arena.h"
 #include "libks/buffer.h"
 #include "libks/compiler.h"
 #include "libks/list.h"
 #include "libks/string.h"
-
 #include "lexer.h"
 #include "util.h"
 

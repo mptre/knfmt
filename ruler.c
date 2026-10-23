@@ -1,15 +1,11 @@
 #include "ruler.h"
-
 #include "config.h"
-
 #include <assert.h>
 #include <limits.h>	/* UINT_MAX */
 #include <string.h>
-
 #include "libks/arena-vector.h"
 #include "libks/arena.h"
 #include "libks/vector.h"
-
 #include "doc.h"
 #include "token.h"
 #include "util.h"

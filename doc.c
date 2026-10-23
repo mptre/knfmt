@@ -1,7 +1,5 @@
 #include "doc.h"
-
 #include "config.h"
-
 #include <assert.h>
 #include <err.h>
 #include <float.h>
@@ -9,7 +7,6 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
-
 #include "libks/arena-buffer.h"
 #include "libks/arena-vector.h"
 #include "libks/arena.h"
@@ -20,7 +17,6 @@
 #include "libks/list.h"
 #include "libks/string.h"
 #include "libks/vector.h"
-
 #include "diff.h"
 #include "lexer.h"
 #include "style.h"

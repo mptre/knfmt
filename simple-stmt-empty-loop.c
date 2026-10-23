@@ -1,7 +1,5 @@
 #include "simple-stmt-empty-loop.h"
-
 #include "config.h"
-
 #include "clang.h"
 #include "lexer.h"
 #include "token.h"

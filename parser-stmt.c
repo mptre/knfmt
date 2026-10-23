@@ -1,9 +1,6 @@
 #include "parser-stmt.h"
-
 #include "config.h"
-
 #include "libks/arena.h"
-
 #include "clang.h"
 #include "doc.h"
 #include "expr.h"

@@ -1,14 +1,11 @@
 #include "config.h"
-
 #include <string.h>
-
 #include "libks/arena-buffer.h"
 #include "libks/arena.h"
 #include "libks/buffer.h"
 #include "libks/compiler.h"
 #include "libks/expect.h"
 #include "libks/list.h"
-
 #include "arenas.h"
 #include "clang.h"
 #include "doc.h"

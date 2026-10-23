@@ -1,5 +1,4 @@
 #include <stddef.h>	/* size_t */
-
 #include "lexer-callbacks.h"
 
 #define LEXER_EOF	0x7fffffff

@@ -1,16 +1,12 @@
 #include "cpp-include-guard.h"
-
 #include "config.h"
-
 #include <ctype.h>
 #include <limits.h>
 #include <stdlib.h>
 #include <string.h>
-
 #include "libks/arena-buffer.h"
 #include "libks/arena.h"
 #include "libks/buffer.h"
-
 #include "clang.h"
 #include "lexer.h"
 #include "style.h"

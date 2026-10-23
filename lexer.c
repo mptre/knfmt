@@ -1,20 +1,16 @@
 #include "lexer.h"
-
 #include "config.h"
-
 #include <assert.h>
 #include <err.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
-
 #include "libks/arena-vector.h"
 #include "libks/arena.h"
 #include "libks/buffer.h"
 #include "libks/list.h"
 #include "libks/string.h"
 #include "libks/vector.h"
-
 #include "error.h"
 #include "options.h"
 #include "token.h"

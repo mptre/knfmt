@@ -1,13 +1,9 @@
 #include "simple-decl-proto.h"
-
 #include "config.h"
-
 #include <assert.h>
 #include <err.h>
-
 #include "libks/arena.h"
 #include "libks/vector.h"
-
 #include "lexer.h"
 #include "token.h"
 

@@ -1,13 +1,9 @@
 #include "parser-cpp.h"
-
 #include "config.h"
-
 #include <string.h>
-
 #include "libks/arena.h"
 #include "libks/compiler.h"
 #include "libks/string.h"
-
 #include "clang.h"
 #include "doc.h"
 #include "expr.h"

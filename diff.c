@@ -1,9 +1,6 @@
 #include "diff.h"
-
 #include "config.h"
-
 #include <sys/stat.h>
-
 #include <err.h>
 #include <errno.h>
 #include <limits.h>	/* PATH_MAX */
@@ -11,13 +8,11 @@
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-
 #include "libks/arena-buffer.h"
 #include "libks/arena.h"
 #include "libks/buffer.h"
 #include "libks/compiler.h"
 #include "libks/vector.h"
-
 #include "file.h"
 #include "options.h"
 #include "path.h"

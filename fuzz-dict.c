@@ -1,13 +1,10 @@
 #include "config.h"
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
 #include "libks/arena-buffer.h"
 #include "libks/arena.h"
 #include "libks/buffer.h"
-
 #include "style.h"
 
 static void	usage(void) __attribute__((noreturn));

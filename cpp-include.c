@@ -1,15 +1,11 @@
 #include "cpp-include.h"
-
 #include "config.h"
-
 #include <err.h>
 #include <string.h>
-
 #include "libks/arena.h"
 #include "libks/map.h"
 #include "libks/string.h"
 #include "libks/vector.h"
-
 #include "lexer.h"
 #include "options.h"
 #include "simple.h"
