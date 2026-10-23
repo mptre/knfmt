@@ -190,6 +190,17 @@ parser_func_impl(struct parser *pr, struct doc *dc)
 	return error;
 }
 
+static int
+has_comment_and_spaces(const struct token *tk)
+{
+	const struct token *nx = token_next(tk);
+	if (nx == NULL || nx->tk_type == LEXER_EOF)
+		return 0;
+	const struct token *suffix = LIST_LAST(&tk->tk_suffixes);
+	return suffix != NULL && suffix->tk_type == TOKEN_COMMENT &&
+	    suffix->tk_str[suffix->tk_len] == ' ';
+}
+
 int
 parser_func_arg(struct parser *pr, struct doc *dc, struct doc **out,
     const struct token *rparen)
@@ -198,7 +209,7 @@ parser_func_arg(struct parser *pr, struct doc *dc, struct doc **out,
 	struct doc *attr, *concat;
 	struct lexer *lx = pr->pr_lx;
 	struct token *pv = NULL;
-	struct token *tk;
+	struct token *lparen, *tk;
 
 	if (!parser_func_arg_peek(pr, &type))
 		return parser_none(pr);
@@ -214,6 +225,10 @@ parser_func_arg(struct parser *pr, struct doc *dc, struct doc **out,
 	concat = doc_alloc(DOC_CONCAT, doc_alloc(DOC_GROUP, dc));
 	doc_alloc(DOC_SOFTLINE, concat);
 	concat = doc_alloc(DOC_CONCAT, doc_alloc(DOC_OPTIONAL, concat));
+
+	/* Honor whitespace after comment preceding the first argument. */
+	if (lexer_back_if(lx, TOKEN_LPAREN, &lparen) && has_comment_and_spaces(lparen))
+		doc_literal(" ", concat);
 
 	if (parser_attributes(pr, concat, &attr, 0) & GOOD)
 		doc_alloc(DOC_LINE, attr);
@@ -242,7 +257,9 @@ parser_func_arg(struct parser *pr, struct doc *dc, struct doc **out,
 
 		if (lexer_if(lx, TOKEN_COMMA, &tk)) {
 			parser_doc_token(pr, tk, concat);
-			doc_alloc(DOC_LINE, concat);
+			/* Honor absence of whitespace after comment preceding the next argument. */
+			if (!token_has_suffix(tk, TOKEN_COMMENT) || has_comment_and_spaces(tk))
+				doc_alloc(DOC_LINE, concat);
 			break;
 		}
 		if (lexer_peek(lx, &tk) && tk == rparen)
