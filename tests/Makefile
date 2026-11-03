@@ -623,6 +623,7 @@ TESTS+=	simple-expr-parens-006.c
 TESTS+=	simple-expr-parens-007.c
 TESTS+=	simple-expr-parens-008.c
 TESTS+=	simple-expr-parens-009.c
+TESTS+=	simple-expr-parens-010.c
 TESTS+=	simple-expr-printf-001.c
 TESTS+=	simple-expr-printf-002.c
 TESTS+=	simple-expr-printf-003.c

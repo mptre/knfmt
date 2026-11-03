@@ -938,6 +938,17 @@ is_assignment(const struct expr *ex)
 	    (ex->ex_tk->tk_flags & TOKEN_FLAG_ASSIGN);
 }
 
+/*
+ * Parenthesis around a comma expression must be kept, the comma could otherwise be interpreted as a
+ * macro argument separator.
+ */
+static int
+is_comma(const struct expr *ex)
+{
+	return ex != NULL && ex->ex_type == EXPR_ARG &&
+	    ex->ex_tk->tk_type == TOKEN_COMMA;
+}
+
 static int
 is_gnu_stmt_expr(const struct token *lparen)
 {
@@ -969,6 +980,7 @@ expr_doc_parens(struct expr *ex, struct expr_state *es, struct doc *dc)
 	    !is_gnu_stmt_expr(lparen) &&
 	    !is_preceded_with_comment(lparen) &&
 	    !is_assignment(ex->ex_lhs) &&
+	    !is_comma(ex->ex_lhs) &&
 	    (es->es_depth == 1 || !must_keep_parens(ex)) &&
 	    simple_enter(es->es_ea.si, SIMPLE_EXPR_PARENS, 0, &simple)) {
 		struct token *pv = token_prev(rparen);
