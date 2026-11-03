@@ -27,6 +27,10 @@
   (fac9a4d3cfc2)
   (Anton Lindqvist)
 
+- In simple mode, parenthesis around a comma expression are never redundant.
+  (3645b211b7b2)
+  (Anton Lindqvist)
+
 # 5.3.1 - 2026-06-06
 
 ## Bug fixes
