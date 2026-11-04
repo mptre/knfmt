@@ -212,7 +212,8 @@ intel_uarch(const struct enumerations *e, struct KS_x86_capabilities *caps)
 		{ KS_X86_INTEL_BARTLETTLAKE,     { 6, 0xd7, 0 } },
 		{ KS_X86_INTEL_DARKMONT,         { 6, 0xdd, 0 } },
 
-		{ KS_X86_INTEL_NOVALAKE,         { 18, 0x03, 0 } },
+		{ KS_X86_INTEL_NOVALAKE,         { 18, 0x01, 0 } }, /* Coyote Cove / Arctic Wolf */
+		{ KS_X86_INTEL_NOVALAKE,         { 18, 0x03, 0 } }, /* Coyote Cove / Arctic Wolf */
 
 		{ KS_X86_INTEL_DIAMONDRAPIDS,    { 19, 0x01, 0 } },
 
