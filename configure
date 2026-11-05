@@ -199,6 +199,7 @@ if [ "${_pedantic}" -eq 1 ]; then
 	-Wunreachable-code-aggressive
 	-Wused-but-marked-unused
 	-Wvla
+	-Wno-gnu-auto-type
 	-Wno-gnu-zero-variadic-macro-arguments
 	CC-PEDANTIC-OPTIONAL
 
