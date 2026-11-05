@@ -50,6 +50,15 @@
 #  define UNREACHABLE __builtin_trap()
 #endif
 
+/* Type of the given expression, without evaluating it. __auto_type appeared in GCC 4.9 and only
+   names the expression once, avoiding false positives about repeated side effects in macros. */
+#if defined(__clang__) ||									\
+    (defined(__GNUC__) && (__GNUC__ > 4 || (__GNUC__ == 4 && __GNUC_MINOR__ >= 9)))
+#  define AUTO_TYPE(expr) __auto_type
+#else
+#  define AUTO_TYPE(expr) __typeof__(expr)
+#endif
+
 /* _Pragma() was standardized in C99. Support for _Pragma() inside functions appeared in GCC 4.6. */
 #if (defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L) && 				\
     (defined(__clang__) ||									\
