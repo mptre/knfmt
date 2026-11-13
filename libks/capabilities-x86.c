@@ -212,10 +212,15 @@ intel_uarch(const struct enumerations *e, struct KS_x86_capabilities *caps)
 		{ KS_X86_INTEL_BARTLETTLAKE,     { 6, 0xd7, 0 } },
 		{ KS_X86_INTEL_DARKMONT,         { 6, 0xdd, 0 } },
 
-		{ KS_X86_INTEL_NOVALAKE,         { 18, 0x01, 0 } }, /* Coyote Cove / Arctic Wolf */
-		{ KS_X86_INTEL_NOVALAKE,         { 18, 0x03, 0 } }, /* Coyote Cove / Arctic Wolf */
+		{ KS_X86_INTEL_NOVALAKE,         { 18, 0x01, 0 } }, /* Desktop: Coyote Cove / Arctic Wolf */
+		{ KS_X86_INTEL_NOVALAKE,         { 18, 0x03, 0 } }, /* Mobile: Coyote Cove / Arctic Wolf */
+		{ KS_X86_INTEL_RAZORLAKE,        { 18, 0x06, 0 } }, /* Desktop: Griffin Cove / Golden Eagle */
+		{ KS_X86_INTEL_RAZORLAKE,        { 18, 0x07, 0 } }, /* Mobile: Griffin Cove / Golden Eagle */
+		{ KS_X86_INTEL_RAZORLAKE,        { 18, 0x09, 0 } }, /* Mobile: Griffin Cove / Golden Eagle */
+		{ KS_X86_INTEL_RAZORLAKE,        { 18, 0x0a, 0 } }, /* Desktop: Griffin Cove / Golden Eagle */
 
-		{ KS_X86_INTEL_DIAMONDRAPIDS,    { 19, 0x01, 0 } },
+		{ KS_X86_INTEL_DIAMONDRAPIDS,    { 19, 0x01, 0 } }, /* Panther Cove */
+		{ KS_X86_INTEL_CORALRAPIDS,      { 19, 0x08, 0 } },
 
 		/* clang-format on */
 	};
