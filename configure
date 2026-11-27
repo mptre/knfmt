@@ -192,6 +192,7 @@ if [ "${_pedantic}" -eq 1 ]; then
 	-Wcovered-switch-default
 	-Wextra-semi-stmt
 	-Wformat-signedness
+	-Wformat-truncation=2
 	-Wimplicit-fallthrough
 	-Wmissing-format-attribute
 	-Wmissing-variable-declarations
