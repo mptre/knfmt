@@ -190,7 +190,7 @@ static void
 arena_trace(const struct arena *a, struct arena_trace_event *ev)
 {
 	ev->arena = (uintptr_t)a;
-	read_stack_trace(ev->stack_trace, ARENA_TRACE_STACK_TRACE_DEPTH);
+	read_stack_trace(ev->u.stack_trace, ARENA_TRACE_STACK_TRACE_DEPTH);
 	ssize_t UNUSED(n) = write(a->trace.fd, ev, sizeof(*ev));
 }
 
@@ -201,9 +201,9 @@ arena_trace_name_impl(const struct arena *a, const char *name)
 		.arena = (uintptr_t)a,
 	};
 	size_t length = strlen(name);
-	if (length > sizeof(ev.name) - 1)
-		length = sizeof(ev.name) - 1;
-	memcpy(ev.name, name, length);
+	if (length > sizeof(ev.u.name) - 1)
+		length = sizeof(ev.u.name) - 1;
+	memcpy(ev.u.name, name, length);
 	ssize_t UNUSED(n) = write(a->trace.fd, &ev, sizeof(ev));
 }
 
