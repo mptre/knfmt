@@ -48,8 +48,6 @@ struct arena_trace_event {
 	} u;
 
 	union {
-		uintptr_t	name;
-
 		struct {
 			size_t	size;
 			size_t	alignment_spill;
