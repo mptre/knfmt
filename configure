@@ -193,6 +193,7 @@ if [ "${_pedantic}" -eq 1 ]; then
 	-Wextra-semi-stmt
 	-Wformat-signedness
 	-Wimplicit-fallthrough
+	-Wjump-misses-init
 	-Wmissing-format-attribute
 	-Wmissing-variable-declarations
 	-Wtautological-unsigned-enum-zero-compare
