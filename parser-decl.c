@@ -149,6 +149,8 @@ static int
 parser_decl2(struct parser *pr, struct doc *dc, struct ruler *rl,
     unsigned int flags)
 {
+
+	struct parser_decl_init_arg arg = {0};
 	struct parser_type type = {0};
 	struct lexer *lx = pr->pr_lx;
 	struct doc *out = NULL;
@@ -227,7 +229,7 @@ parser_decl2(struct parser *pr, struct doc *dc, struct ruler *rl,
 	if (!lexer_peek_until(lx, TOKEN_SEMI, &semi))
 		return parser_fail(pr);
 
-	struct parser_decl_init_arg arg = {
+	arg = (struct parser_decl_init_arg){
 		.dc	= concat,
 		.rl	= rl,
 		.semi	= semi,
