@@ -149,7 +149,6 @@ static int
 parser_decl2(struct parser *pr, struct doc *dc, struct ruler *rl,
     unsigned int flags)
 {
-	struct parser_decl_init_arg arg = {0};
 	struct parser_type type = {0};
 	struct lexer *lx = pr->pr_lx;
 	struct doc *out = NULL;
@@ -225,22 +224,23 @@ parser_decl2(struct parser *pr, struct doc *dc, struct ruler *rl,
 			return parser_fail(pr);
 	}
 
-	if (!lexer_peek_until(lx, TOKEN_SEMI, &semi))
+	if (lexer_peek_until(lx, TOKEN_SEMI, &semi)) {
+		struct parser_decl_init_arg arg = {
+			.dc		= concat,
+			.rl		= rl,
+			.semi		= semi,
+			.indent		= style(pr->pr_st, IndentWidth),
+			.flags		= iscpp && lexer_peek_if(lx, TOKEN_EQUAL, NULL) ? 0 :
+				PARSER_DECL_INIT_SPACE_BEFORE_EQUAL,
+		};
+		error = parser_decl_init(pr, &out, &arg);
+		if (error & (FAIL | NONE))
+			return parser_fail(pr);
+		if (out != NULL)
+			concat = out;
+	} else {
 		return parser_fail(pr);
-
-	arg = (struct parser_decl_init_arg){
-	    .dc		= concat,
-	    .rl		= rl,
-	    .semi	= semi,
-	    .indent	= style(pr->pr_st, IndentWidth),
-	    .flags	= iscpp && lexer_peek_if(lx, TOKEN_EQUAL, NULL) ? 0 :
-		PARSER_DECL_INIT_SPACE_BEFORE_EQUAL,
-	};
-	error = parser_decl_init(pr, &out, &arg);
-	if (error & (FAIL | NONE))
-		return parser_fail(pr);
-	if (out != NULL)
-		concat = out;
+	}
 
 out:
 	if (lexer_expect(lx, TOKEN_SEMI, &semi)) {
