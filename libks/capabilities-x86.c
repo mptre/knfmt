@@ -396,9 +396,17 @@ KS_x86_capabilities(void)
 #include <stddef.h>	/* NULL */
 #include "libks/compiler.h"
 
+KS_PRIVATE int
+KS_x86_capabilities_core(struct KS_x86_capabilities *UNUSED(caps),
+    const struct KS_x86_capabilities_implementation *UNUSED(impl))
+{
+	return 0;
+}
+
 const struct KS_x86_capabilities *
 KS_x86_capabilities(void)
 {
+	(void)KS_x86_capabilities_core(NULL, NULL);
 	return NULL;
 }
 
