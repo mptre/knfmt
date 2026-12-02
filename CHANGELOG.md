@@ -31,6 +31,10 @@
   (3645b211b7b2)
   (Anton Lindqvist)
 
+- Recognize bitfields in macro arguments.
+  (7088b7491cf0)
+  (Anton Lindqvist)
+
 # 5.3.1 - 2026-06-06
 
 ## Bug fixes
