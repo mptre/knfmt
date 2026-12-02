@@ -1,6 +1,6 @@
 include ${.CURDIR}/config.mk
 
-VERSION=	5.3.2rc8
+VERSION=	5.3.2rc9
 
 SRCS+=	arenas.c
 SRCS+=	clang.c
