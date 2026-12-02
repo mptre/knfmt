@@ -15,4 +15,5 @@ struct parser;
 #define PARSER_DECL_SIMPLE_FORWARD		0x00000020u
 
 int	parser_decl_peek(struct parser *);
+int	parser_decl_peek_bitfields(struct parser *);
 int	parser_decl(struct parser *, struct doc *, unsigned int);

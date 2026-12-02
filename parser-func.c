@@ -64,7 +64,9 @@ parser_func_peek1(struct parser *pr, struct parser_type *type)
 		    !lexer_seek_after(lx, attr))
 			goto out;
 
-		if (lexer_if(lx, TOKEN_IDENT, NULL)) {
+		if (parser_decl_peek_bitfields(pr)) {
+			goto out;
+		} else if (lexer_if(lx, TOKEN_IDENT, NULL)) {
 			/* nothing */
 		} else if (lexer_if(lx, TOKEN_LPAREN, NULL) &&
 		    lexer_if(lx, TOKEN_STAR, NULL) &&

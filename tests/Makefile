@@ -567,6 +567,7 @@ TESTS+=	valid-433.c
 TESTS+=	valid-434.c
 TESTS+=	valid-435.c
 TESTS+=	valid-436.c
+TESTS+=	valid-437.c
 
 TESTS+=	simple-001.c
 TESTS+=	simple-002.c
@@ -754,6 +755,7 @@ TESTS+=	style-BasedOnStyle-004.c
 TESTS+=	style-BitFieldColonSpacing-001.c
 TESTS+=	style-BitFieldColonSpacing-002.c
 TESTS+=	style-BitFieldColonSpacing-003.c
+TESTS+=	style-BitFieldColonSpacing-004.c
 TESTS+=	style-BraceWrapping-001.c
 TESTS+=	style-BraceWrapping-002.c
 TESTS+=	style-BreakBeforeBinaryOperators-001.c

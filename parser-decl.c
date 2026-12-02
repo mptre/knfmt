@@ -1,5 +1,6 @@
 #include "parser-decl.h"
 #include "config.h"
+#include <ctype.h>
 #include "libks/arena.h"
 #include "doc.h"
 #include "expr.h"
@@ -38,6 +39,7 @@ static int	parser_decl_init1(struct parser *, struct doc *, struct doc **);
 static int	parser_decl_init_assign(struct parser *, struct doc *,
     struct doc **, struct parser_decl_init_arg *);
 static int	parser_decl_bitfield(struct parser *, struct doc *);
+static int	parser_decl_bitfields(struct parser *, struct doc *);
 static int	parser_decl_braces(struct parser *, struct doc *, int);
 
 static int	parser_simple_decl_enter(struct parser *, unsigned int,
@@ -334,7 +336,9 @@ parser_decl_init1(struct parser *pr, struct doc *dc, struct doc **out)
 	struct lexer *lx = pr->pr_lx;
 	struct token *lhs, *tk;
 
-	if (lexer_if(lx, TOKEN_IDENT, &tk)) {
+	if (parser_decl_bitfields(pr, dc) & GOOD) {
+		return parser_good(pr);
+	} else if (lexer_if(lx, TOKEN_IDENT, &tk)) {
 		parser_doc_token(pr, tk, dc);
 		if (lexer_peek_if(lx, TOKEN_IDENT, NULL))
 			doc_literal(" ", dc);
@@ -453,6 +457,63 @@ parser_decl_bitfield(struct parser *pr, struct doc *dc)
 		doc_literal(" ", dc);
 	if (lexer_expect(lx, TOKEN_LITERAL, &size))
 		parser_doc_token(pr, size, dc);
+	return parser_good(pr);
+}
+
+/*
+ * Detect usage of macros expanding to bitfields, such as KS_BITFIELDS from libks.
+ */
+int
+parser_decl_peek_bitfields(struct parser *pr)
+{
+	struct lexer_state s;
+	struct lexer *lx = pr->pr_lx;
+	struct token *width;
+	int peek = 0;
+
+	lexer_peek_enter(lx, &s);
+	if (lexer_if(lx, TOKEN_IDENT, NULL) && lexer_if(lx, TOKEN_LPAREN, NULL)) {
+		while (lexer_if(lx, TOKEN_IDENT, NULL) &&
+		    lexer_if(lx, TOKEN_COLON, NULL) &&
+		    lexer_if(lx, TOKEN_LITERAL, &width) &&
+		    isdigit((unsigned char)width->tk_str[0])) {
+			if (lexer_if(lx, TOKEN_RPAREN, NULL)) {
+				peek = 1;
+				break;
+			}
+			if (!lexer_if(lx, TOKEN_COMMA, NULL))
+				break;
+		}
+	}
+	lexer_peek_leave(lx, &s);
+	return peek;
+}
+
+static int
+parser_decl_bitfields(struct parser *pr, struct doc *dc)
+{
+	struct lexer *lx = pr->pr_lx;
+	struct token *tk;
+
+	if (!parser_decl_peek_bitfields(pr))
+		return parser_none(pr);
+
+	if (lexer_expect(lx, TOKEN_IDENT, &tk))
+		parser_doc_token(pr, tk, dc);
+	if (lexer_expect(lx, TOKEN_LPAREN, &tk))
+		parser_doc_token(pr, tk, dc);
+	for (;;) {
+		if (lexer_expect(lx, TOKEN_IDENT, &tk))
+			parser_doc_token(pr, tk, dc);
+		if (parser_decl_bitfield(pr, dc) & HALT)
+			return parser_fail(pr);
+		if (!lexer_if(lx, TOKEN_COMMA, &tk))
+			break;
+		parser_doc_token(pr, tk, dc);
+		doc_alloc(DOC_LINE, dc);
+	}
+	if (lexer_expect(lx, TOKEN_RPAREN, &tk))
+		parser_doc_token(pr, tk, dc);
 	return parser_good(pr);
 }
 
