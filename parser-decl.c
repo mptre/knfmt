@@ -228,12 +228,12 @@ parser_decl2(struct parser *pr, struct doc *dc, struct ruler *rl,
 		return parser_fail(pr);
 
 	error = parser_decl_init(pr, &out, &(struct parser_decl_init_arg){
-		.dc = concat,
-		.rl = rl,
-		.semi = semi,
-		.indent = style(pr->pr_st, IndentWidth),
-		.flags = iscpp && lexer_peek_if(lx, TOKEN_EQUAL, NULL) ? 0 :
-			PARSER_DECL_INIT_SPACE_BEFORE_EQUAL,
+	    .dc = concat,
+	    .rl = rl,
+	    .semi = semi,
+	    .indent = style(pr->pr_st, IndentWidth),
+	    .flags = iscpp && lexer_peek_if(lx, TOKEN_EQUAL, NULL) ? 0 :
+		PARSER_DECL_INIT_SPACE_BEFORE_EQUAL,
 	});
 	if (error & (FAIL | NONE))
 		return parser_fail(pr);
