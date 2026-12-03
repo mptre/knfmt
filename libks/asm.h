@@ -17,13 +17,13 @@
 #ifndef LIBKS_ASM_H
 #define LIBKS_ASM_H
 
-#if defined(__x86_64__)
-
 #if defined(__linux__) && defined(__ELF__)
 #  define ASM_PROLOGUE .section .note.GNU-stack,"",%progbits
 #else
 #  define ASM_PROLOGUE
 #endif
+
+#if defined(__x86_64__)
 
 #if defined(__CET__)
 #  include <cet.h>

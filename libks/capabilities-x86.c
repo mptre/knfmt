@@ -403,7 +403,7 @@ KS_x86_capabilities_core(struct KS_x86_capabilities *UNUSED(caps),
 	return 0;
 }
 
-const struct KS_x86_capabilities *
+KS_PRIVATE const struct KS_x86_capabilities *
 KS_x86_capabilities(void)
 {
 	(void)KS_x86_capabilities_core(NULL, NULL);

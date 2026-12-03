@@ -79,6 +79,8 @@
 		__typeof__(ptr) src;				\
 		type dst;					\
 	} _u = {.src = (ptr)};					\
+	STATIC_ASSERT(sizeof(_u.src) == sizeof(_u.dst),		\
+	    "Cannot cast to another size");			\
 	_u.dst;							\
 })
 
