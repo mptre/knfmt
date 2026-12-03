@@ -35,11 +35,12 @@ static int	parser_decl2(struct parser *, struct doc *, struct ruler *,
     unsigned int);
 static int	parser_decl_init(struct parser *, struct doc **,
     struct parser_decl_init_arg *);
-static int	parser_decl_init1(struct parser *, struct doc *, struct doc **);
+static int	parser_decl_init1(struct parser *, struct doc *, struct parser_decl_init_arg *,
+    struct doc **);
 static int	parser_decl_init_assign(struct parser *, struct doc *,
     struct doc **, struct parser_decl_init_arg *);
 static int	parser_decl_bitfield(struct parser *, struct doc *);
-static int	parser_decl_bitfields(struct parser *, struct doc *);
+static int	parser_decl_bitfields(struct parser *, struct doc *, struct ruler *);
 static int	parser_decl_braces(struct parser *, struct doc *, int);
 
 static int	parser_simple_decl_enter(struct parser *, unsigned int,
@@ -304,7 +305,7 @@ parser_decl_init(struct parser *pr, struct doc **out,
 			    doc_alloc(DOC_GROUP, concat));
 		}
 
-		error = parser_decl_init1(pr, concat, out);
+		error = parser_decl_init1(pr, concat, arg, out);
 		if (error & NONE)
 			error = parser_decl_init_assign(pr, concat, out, arg);
 		if (error & HALT)
@@ -331,12 +332,14 @@ parser_decl_peek_parens_or_squares(struct parser *pr, struct token **lhs)
 }
 
 static int
-parser_decl_init1(struct parser *pr, struct doc *dc, struct doc **out)
+parser_decl_init1(struct parser *pr, struct doc *dc, struct parser_decl_init_arg *arg,
+    struct doc **out)
 {
 	struct lexer *lx = pr->pr_lx;
 	struct token *lhs, *tk;
 
-	if (parser_decl_bitfields(pr, dc) & GOOD) {
+	if (parser_decl_bitfields(pr, dc, arg->rl) & GOOD) {
+		*out = dc;
 		return parser_good(pr);
 	} else if (lexer_if(lx, TOKEN_IDENT, &tk)) {
 		parser_doc_token(pr, tk, dc);
@@ -490,9 +493,10 @@ parser_decl_peek_bitfields(struct parser *pr)
 }
 
 static int
-parser_decl_bitfields(struct parser *pr, struct doc *dc)
+parser_decl_bitfields(struct parser *pr, struct doc *dc, struct ruler *rl)
 {
 	struct lexer *lx = pr->pr_lx;
+	struct doc *indent;
 	struct token *tk;
 
 	if (!parser_decl_peek_bitfields(pr))
@@ -502,15 +506,29 @@ parser_decl_bitfields(struct parser *pr, struct doc *dc)
 		parser_doc_token(pr, tk, dc);
 	if (lexer_expect(lx, TOKEN_LPAREN, &tk))
 		parser_doc_token(pr, tk, dc);
+	/* Continuation indent relative to the start of the declaration. */
+	indent = doc_indent(style(pr->pr_st, ContinuationIndentWidth), ruler_dedent(rl, dc, NULL));
 	for (;;) {
+		struct doc *concat;
+		struct token *comma;
+
+		/*
+		 * Let each argument begin with a soft line, causing a line to be emitted only if the
+		 * argument does not fit.
+		 */
+		concat = doc_alloc(DOC_CONCAT, doc_alloc(DOC_GROUP, indent));
+		doc_alloc(DOC_SOFTLINE, concat);
+		concat = doc_alloc(DOC_CONCAT, doc_alloc(DOC_OPTIONAL, concat));
+		/* Put the argument in its own group to trigger a refit. */
+		concat = doc_alloc(DOC_CONCAT, doc_alloc(DOC_GROUP, concat));
 		if (lexer_expect(lx, TOKEN_IDENT, &tk))
-			parser_doc_token(pr, tk, dc);
-		if (parser_decl_bitfield(pr, dc) & HALT)
+			parser_doc_token(pr, tk, concat);
+		if (parser_decl_bitfield(pr, concat) & HALT)
 			return parser_fail(pr);
-		if (!lexer_if(lx, TOKEN_COMMA, &tk))
+		if (!lexer_if(lx, TOKEN_COMMA, &comma))
 			break;
-		parser_doc_token(pr, tk, dc);
-		doc_alloc(DOC_LINE, dc);
+		parser_doc_token(pr, comma, concat);
+		doc_alloc(token_has_line(comma, 1) ? DOC_HARDLINE : DOC_LINE, concat);
 	}
 	if (lexer_expect(lx, TOKEN_RPAREN, &tk))
 		parser_doc_token(pr, tk, dc);
