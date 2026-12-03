@@ -431,23 +431,24 @@ peek_expr_stop(struct parser *pr, struct lbrace_cache *cache,
 	return stop;
 }
 
-static struct token *
-find_next_lbrace(struct parser *pr)
+static int
+find_next_lbrace(struct parser *pr, struct token **out)
 {
 	struct lexer_state s;
 	struct lexer *lx = pr->pr_lx;
-	struct token *next_lbrace = NULL;
 	struct token *lbrace, *rbrace;
+	int found = 0;
 
 	lexer_peek_enter(lx, &s);
 	if (lexer_peek_until(lx, TOKEN_LBRACE, &lbrace)) {
+		found = 1;
 		lexer_seek(lx, lbrace);
 		if (lexer_peek_if_pair(lx, TOKEN_LBRACE, TOKEN_RBRACE, &lbrace, &rbrace) &&
 		    token_cmp(lbrace, rbrace) != 0)
-			next_lbrace = lbrace;
+			*out = lbrace;
 	}
 	lexer_peek_leave(lx, &s);
-	return next_lbrace;
+	return found;
 }
 
 static struct token *
@@ -455,8 +456,9 @@ lbrace_cache_lookup(struct parser *pr, struct lbrace_cache *cache,
     struct token *fallback)
 {
 	if (!cache->valid) {
-		struct token *lbrace = find_next_lbrace(pr);
-		if (lbrace != NULL) {
+		struct token *lbrace = NULL;
+		/* Intentionally caching absence as well. */
+		if (!find_next_lbrace(pr, &lbrace) || lbrace != NULL) {
 			cache->lbrace = lbrace;
 			cache->valid = 1;
 		}
