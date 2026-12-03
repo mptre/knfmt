@@ -35,6 +35,10 @@
   (7088b7491cf0, 1b06301affd3)
   (Anton Lindqvist)
 
+- Avoid quadratic behavior when formatting nested brace initializers.
+  (a28b98f9d118)
+  (Anton Lindqvist)
+
 # 5.3.1 - 2026-06-06
 
 ## Bug fixes
