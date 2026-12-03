@@ -513,8 +513,8 @@ parser_decl_bitfields(struct parser *pr, struct doc *dc, struct ruler *rl)
 		struct token *comma;
 
 		/*
-		 * Let each argument begin with a soft line, causing a line to be emitted only if the
-		 * argument does not fit.
+		 * Let each argument begin with a soft line, causing a line to be emitted only if
+		 * the argument does not fit.
 		 */
 		concat = doc_alloc(DOC_CONCAT, doc_alloc(DOC_GROUP, indent));
 		doc_alloc(DOC_SOFTLINE, concat);
