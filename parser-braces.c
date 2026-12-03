@@ -23,8 +23,8 @@ struct braces_field_arg {
 };
 
 struct lbrace_cache {
-	int		 valid;
 	struct token	*lbrace;
+	int		 valid;
 };
 
 static int	parser_braces_with_ruler(struct parser *, struct doc *,
