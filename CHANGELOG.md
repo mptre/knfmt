@@ -32,7 +32,7 @@
   (Anton Lindqvist)
 
 - Recognize bitfields in macro arguments.
-  (7088b7491cf0)
+  (7088b7491cf0, 1b06301affd3)
   (Anton Lindqvist)
 
 # 5.3.1 - 2026-06-06
