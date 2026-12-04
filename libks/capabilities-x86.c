@@ -75,8 +75,8 @@ xgetbv(uint32_t regno)
 static int
 is_vendor(const union cpuid_vendor *a, const union cpuid_vendor *b)
 {
-	for (uint32_t i = 0; i < countof(a->u8); i++) {
-		if (a->u8[i] != b->u8[i])
+	for (uint32_t i = 0; i < countof(a->u32); i++) {
+		if (a->u32[i] != b->u32[i])
 			return 0;
 	}
 	return 1;
@@ -94,8 +94,8 @@ is_x86(const struct KS_x86_capabilities_implementation *impl, uint32_t *max_leaf
 	ident.u32[1] = leaf.d;
 	ident.u32[2] = leaf.c;
 
-	const union cpuid_vendor intel = {"GenuineIntel"};
-	const union cpuid_vendor amd = {"AuthenticAMD"};
+	const union cpuid_vendor intel = {.s8 = "GenuineIntel"};
+	const union cpuid_vendor amd = {.s8 = "AuthenticAMD"};
 	if (is_vendor(&ident, &intel))
 		*vendor = Vendor_Intel;
 	else if (is_vendor(&ident, &amd))
