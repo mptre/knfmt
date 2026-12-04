@@ -79,8 +79,10 @@
 		__typeof__(ptr) src;				\
 		type dst;					\
 	} _u = {.src = (ptr)};					\
+	/* NOLINTBEGIN(bugprone-sizeof-expression) */		\
 	STATIC_ASSERT(sizeof(_u.src) == sizeof(_u.dst),		\
 	    "Cannot cast to another size");			\
+	/* NOLINTEND(bugprone-sizeof-expression) */		\
 	_u.dst;							\
 })
 
