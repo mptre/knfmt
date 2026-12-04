@@ -18,8 +18,8 @@
 
 #if defined(__x86_64__) || defined(__i386__)
 
+#include <stddef.h> /* NULL */
 #include <stdint.h>
-#include <string.h>
 #include "libks/compiler.h"
 #include "libks/private.h"
 
@@ -30,6 +30,12 @@ enum vendor {
 
 struct cpuid {
 	uint32_t a, b, c, d;
+};
+
+union cpuid_vendor {
+	char s8[16];
+	uint8_t u8[16];
+	uint32_t u32[4];
 };
 
 struct fms {
@@ -67,22 +73,32 @@ xgetbv(uint32_t regno)
 }
 
 static int
+is_vendor(const union cpuid_vendor *a, const union cpuid_vendor *b)
+{
+	for (uint32_t i = 0; i < countof(a->u8); i++) {
+		if (a->u8[i] != b->u8[i])
+			return 0;
+	}
+	return 1;
+}
+
+static int
 is_x86(const struct KS_x86_capabilities_implementation *impl, uint32_t *max_leaf,
     uint32_t *extended_max_leaf, enum vendor *vendor)
 {
-	union {
-		uint8_t u8[12];
-		uint32_t u32[3];
-	} ident;
+	union cpuid_vendor ident = {0};
 	struct cpuid leaf;
 
 	impl->cpuid(0, 0, &leaf);
 	ident.u32[0] = leaf.b;
 	ident.u32[1] = leaf.d;
 	ident.u32[2] = leaf.c;
-	if (memcmp(ident.u8, "GenuineIntel", sizeof(ident)) == 0)
+
+	const union cpuid_vendor intel = {"GenuineIntel"};
+	const union cpuid_vendor amd = {"AuthenticAMD"};
+	if (is_vendor(&ident, &intel))
 		*vendor = Vendor_Intel;
-	else if (memcmp(ident.u8, "AuthenticAMD", sizeof(ident)) == 0)
+	else if (is_vendor(&ident, &amd))
 		*vendor = Vendor_Amd;
 	else
 		return 0;
