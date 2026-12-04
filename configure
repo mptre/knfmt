@@ -40,7 +40,7 @@ cc_has_sanitizer() {
 
 cxx_compile() {
 	# shellcheck disable=SC2086
-	"${CXX}" ${CPPFLAGS} -Werror -o /dev/null -x c++ - "$@"
+	${CXX} ${CPPFLAGS} -Werror -o /dev/null -x c++ - "$@"
 }
 
 cxx_has_option() {
