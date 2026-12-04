@@ -18,7 +18,7 @@ atexit() {
 
 compile() {
 	# shellcheck disable=SC2086
-	"${CC}" ${CPPFLAGS} -Werror -o /dev/null -x c - "$@"
+	${CC} ${CPPFLAGS} -Werror -o /dev/null -x c - "$@"
 }
 
 cc_has_option() {
