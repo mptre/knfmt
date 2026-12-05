@@ -34,7 +34,6 @@ struct cpuid {
 
 union cpuid_vendor {
 	char s8[16];
-	uint8_t u8[16];
 	uint32_t u32[4];
 };
 
