@@ -1,4 +1,4 @@
-# 5.3.2 - YYYY-MM-DD
+# 5.3.2 - 2026-12-08
 
 ## Bug fixes
 
@@ -6,7 +6,7 @@
   (299a01446304)
   (Anton Lindqvist)
 
-- Allow equal when recovering from types in expressions.
+- Allow equal operator when recovering from types in expressions.
   (df6f4c782419)
   (Anton Lindqvist)
 
@@ -14,8 +14,8 @@
   (4fb77bce42b3)
   (Anton Lindqvist)
 
-- In simple mode, preserve parenthesis around assignments as dictated by the
-  `-Wparentheses` option supported by some compilers.
+- In simple mode, preserve parentheses around assignments as dictated by the
+  `-Wparentheses` option supported many some compilers.
   (ed4418ca1e71)
   (Anton Lindqvist)
 
@@ -27,7 +27,7 @@
   (fac9a4d3cfc2)
   (Anton Lindqvist)
 
-- In simple mode, parenthesis around a comma expression are never redundant.
+- In simple mode, parentheses around a comma expression are never redundant.
   (3645b211b7b2)
   (Anton Lindqvist)
 
