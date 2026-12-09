@@ -15,7 +15,7 @@
   (Anton Lindqvist)
 
 - In simple mode, preserve parentheses around assignments as dictated by the
-  `-Wparentheses` option supported many some compilers.
+  `-Wparentheses` option supported by many compilers.
   (ed4418ca1e71)
   (Anton Lindqvist)
 
